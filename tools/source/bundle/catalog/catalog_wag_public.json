@@ -1,6 +1,6 @@
 {
  "discipline": "WAG",
- "version": "ec8c1b452a95",
+ "version": "e4b3a3b025ba",
  "built": "2026-12-08",
  "elements": [
   {
@@ -39518,9 +39518,6 @@
       "element_group": "7",
       "eponym": "",
       "relation": "covers_more",
-      "aka": [
-       "Toe up"
-      ],
       "tags": {
        "bar": "LB",
        "bar_change": true,
@@ -39583,9 +39580,6 @@
       "element_group": "7",
       "eponym": "",
       "relation": "covers_more",
-      "aka": [
-       "Toe up"
-      ],
       "tags": {
        "bar": "LB",
        "bar_change": true,

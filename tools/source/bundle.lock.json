@@ -1,17 +1,17 @@
 {
  "_doc": "Written by tools/sync_bundle.py. The vendored tools/source/bundle/ must match: CI checks the manifest's sha256 here and every file's sha256 in the manifest (tools/check_bundle.mjs).",
- "manifest_sha256": "0956d11eddb35e03f06ba256bb28cbbde8e163b03bda31a0e8ed4fa0095674ca",
+ "manifest_sha256": "2b841222bf27f6562fecc18a507d7ab5310e8e20095c6a99403772b6c1d7b43a",
  "schema_version": "0.3.0",
  "catalogs": {
   "MAG": "374557f6267b",
-  "WAG": "ec8c1b452a95"
+  "WAG": "e4b3a3b025ba"
  },
  "sources": {
-  "nssharpe/gym-skill-extract": "ac41bf88b31d845c257f6830d1700bc8369c3dcd",
+  "nssharpe/gym-skill-extract": "aac5a042d0d597da3a996e68ab3631e8475446e5",
   "nssharpe/ucg-code-of-points": "7b345df5a716906e5b63a09dc3b0d31aa1e3997f"
  },
  "copied_from": {
   "repo": "nssharpe/gym-skill-extract",
-  "commit": "99a8179980ea491306abde4c2c0ed74079b31d41"
+  "commit": "f9e0edbd9dc597796cb4a07612573fc4bc94afc7"
  }
 }

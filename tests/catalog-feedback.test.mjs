@@ -34,7 +34,9 @@ test('Higgins: its own bars version, the same element as the cast handstand ½ t
 test('Other names: straddle back from handstand, toe up, cast handstand, toe circles', () => {
   // Listed with the other straddle backs; the new name tells it apart from the 2.305 counterswing.
   assert.ok(found('ub', 'straddle back from handstand', 'xcel', 'sapphire').slice(0, 3).includes('USAG-UB-5.403-1'));
-  assert.ok(found('ub', 'toe up', 'xcel', 'diamond').includes('USAG-UB-7.301-1'));
+  // "Toe up" is the toe-on counter flight (7.310), not the clear hip hecht (7.301): Nate, 2026-12-08.
+  assert.equal(found('ub', 'toe up', 'xcel', 'diamond')[0], 'USAG-UB-7.310-1');
+  assert.ok(!found('ub', 'toe up', 'xcel', 'diamond').includes('USAG-UB-7.301-1'));
   assert.ok(found('ub', 'cast handstand', 'xcel', 'plat').includes('USAG-UB-2.201-1'));
   assert.equal(found('ub', 'toe circle to clear support', 'xcel', 'plat')[0], 'USAG-UB-7.209-1');
   assert.equal(found('ub', 'toe circle to handstand', 'xcel', 'diamond')[0], 'USAG-UB-7.309-1');

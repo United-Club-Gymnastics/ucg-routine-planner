@@ -225,8 +225,8 @@ const MULTI = new Set(['dbl', 'triple', 'tpl', 'quad', 'quadruple']);
 const cost = (names, q) => names.reduce((c, t) => (q.some((w) => t.startsWith(w)) ? c : c + (FREE.has(t) ? 0 : MULTI.has(t) ? 3 : 1)), 0);
 // The closest of the skill's name and its other names (box numbers don't count as extra words).
 // An eponym not typed is one word however long ("Dussier/Liu" is not two steps away). A name
-// holding every typed word beats one that needs words from another name ("toe-up to HB": the
-// skill called "Toe-up to HB", before one called "Toe up" whose Code name says "to HB").
+// holding every typed word beats one that needs words from another name (an other name "Toe up"
+// plus "to HB" from the Code name is further from "toe-up to HB" than a name "Toe-up to HB").
 // Skills used in the example routines are the common ones: up to one word closer (a back giant
 // before a Healy).
 function extra(s, q) {

@@ -3,10 +3,10 @@
  "built": "2026-12-08",
  "catalogs": {
   "MAG": "374557f6267b",
-  "WAG": "ec8c1b452a95"
+  "WAG": "e4b3a3b025ba"
  },
  "sources": {
-  "nssharpe/gym-skill-extract": "ac41bf88b31d845c257f6830d1700bc8369c3dcd",
+  "nssharpe/gym-skill-extract": "aac5a042d0d597da3a996e68ab3631e8475446e5",
   "nssharpe/ucg-code-of-points": "7b345df5a716906e5b63a09dc3b0d31aa1e3997f"
  },
  "files": {
@@ -15,7 +15,7 @@
    "schema": "aliases.schema.json"
   },
   "catalog/aliases_wag.json": {
-   "sha256": "612118055d42f9e302813f6cd86b22482de61038a393da3bfd996a705dc3a295",
+   "sha256": "7ccb19a1361c594d8d987bb581c5c759f2c48b447b8037422b4d5c1d88183e8c",
    "schema": "aliases.schema.json"
   },
   "catalog/catalog_mag_public.json": {
@@ -23,7 +23,7 @@
    "schema": "catalog.schema.json"
   },
   "catalog/catalog_wag_public.json": {
-   "sha256": "c3cdd158102b8bb8c69a6f5f578151eea9cc697ca22766268019e67b047e3664",
+   "sha256": "5a463a1958ac6af16f1a319d85fa0df7a2b83b80c5341f43f8b95e97eb0d0b09",
    "schema": "catalog.schema.json"
   },
   "catalog/levels.json": {

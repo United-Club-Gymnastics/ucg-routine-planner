@@ -266,7 +266,6 @@ test('WAG search: the common skill first, and the WAG Rules Team names find thei
   assert.equal(first('ub', 'back giant'), 'USAG-UB-4.202-1');
   assert.equal(first('ub', 'clear hip handstand'), 'USAG-UB-3.304-1');
   assert.equal(first('ub', 'cut catch'), 'USAG-UB-1.204-2');
-  // A name holding every typed word beats "Toe up" (7.301) whose Code name says "to HB".
   assert.equal(first('ub', 'toe-up to HB'), 'USAG-UB-7.310-1');
   assert.equal(first('ub', 'toe catch to HB'), 'USAG-UB-7.310-1');
   for (const q of ['back half dismount', 'back 1/2 dismount', 'back ½ dismount', 'back full dismount']) assert.equal(first('bb', q), 'USAG-BB-9.206-1', q);
