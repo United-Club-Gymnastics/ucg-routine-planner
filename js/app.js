@@ -10,6 +10,7 @@ import {
   blankSkill,
   blankTT,
   copyEvent,
+  countingTally,
   copyRoutines,
   entryName,
   eventHasContent,
@@ -2337,7 +2338,8 @@ function updateComputed() {
       const counting = r.items.filter((it) => it.status === 'counting').length;
       const listed = r.items.filter((it) => it.status !== 'blank').length;
       const count = $('[data-calc="count"]', card);
-      if (count) count.textContent = spec.columns === 'dd' ? `${listed} skill${listed === 1 ? '' : 's'} listed` : spec.maxCounting ? `${counting} of ${spec.maxCounting} counting · ${listed} listed` : `${listed} listed`;
+      const tally = spec.columns === 'dd' ? '' : countingTally(r.items); // "3A, 2B, 3C"
+      if (count) count.textContent = spec.columns === 'dd' ? `${listed} skill${listed === 1 ? '' : 's'} listed` : spec.maxCounting ? `${counting} of ${spec.maxCounting} counting${tally ? ` (${tally})` : ''} · ${listed} listed` : `${tally ? `Counting: ${tally} · ` : ''}${listed} listed`;
       $(`[data-add-skill="${ev.id}"]`, card).hidden = e.routines[ev.id].length >= maxRows(e, ev.id, null, MAX_ROWS);
     }
 

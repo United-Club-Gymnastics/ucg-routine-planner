@@ -258,3 +258,26 @@ test('Infinity letter values and condensed groups agree with the bundle levels.j
     assert.deepEqual(INFINITY_GROUPS[app.toLowerCase()].condensed, Object.fromEntries(Object.entries(groups).map(([g, l]) => [g, l.map(Number)])));
   }
 });
+
+test('WAG search: the common skill first, and the WAG Rules Team names find their skills', async () => {
+  const { searchSkills } = await import('../js/skill-search.js');
+  const first = (app, q) => searchSkills('wag', app, q).filter((s) => s.src === 'USAG')[0]?.id;
+  // The plain back giant (used in many example routines) before the Healy; an eponym is one word, not two.
+  assert.equal(first('ub', 'back giant'), 'USAG-UB-4.202-1');
+  assert.equal(first('ub', 'clear hip handstand'), 'USAG-UB-3.304-1');
+  assert.equal(first('ub', 'cut catch'), 'USAG-UB-1.204-2');
+  // A name holding every typed word beats "Toe up" (7.301) whose Code name says "to HB".
+  assert.equal(first('ub', 'toe-up to HB'), 'USAG-UB-7.310-1');
+  assert.equal(first('ub', 'toe catch to HB'), 'USAG-UB-7.310-1');
+  for (const q of ['back half dismount', 'back 1/2 dismount', 'back ½ dismount', 'back full dismount']) assert.equal(first('bb', q), 'USAG-BB-9.206-1', q);
+  // An other name that lacks a typed word doesn't make the skill close ("kip" isn't "Cut catch").
+  assert.notEqual(searchSkills('wag', 'ub', 'kip').slice(0, 3).map((s) => s.id).includes('USAG-UB-1.204-2'), true);
+});
+
+test('Counting tally: how many counting skills of each value, lowest first', async () => {
+  const { countingTally } = await import('../js/model.js');
+  const it = (letter, status = 'counting') => ({ letter, status });
+  assert.equal(countingTally([it('C'), it('A'), it('B'), it('A'), it('C'), it('A'), it('B'), it('C'), it('D', 'noncounting'), it('', 'blank')]), '3A, 2B, 3C');
+  assert.equal(countingTally([it('ME'), it('Misc'), it('A'), it('GE')]), '2GE, 1ME, 1A'); // Masters; "Misc" is GE's old name
+  assert.equal(countingTally([it('B', 'repeat'), it('')]), '');
+});

@@ -1,7 +1,7 @@
 {
  "discipline": "WAG",
- "version": "831aee72ddae",
- "built": "2026-11-20",
+ "version": "ec8c1b452a95",
+ "built": "2026-12-08",
  "elements": [
   {
    "id": "WAG-BB-0001",
@@ -8535,7 +8535,9 @@
    "discipline": "WAG",
    "apparatus": "BB",
    "short_name": "Back full twist dismount",
-   "aka": [],
+   "aka": [
+    "Back full dismount"
+   ],
    "eponym": "",
    "codes": {
     "WG-WAG-2025": [
@@ -8546,7 +8548,10 @@
       "variant": 1,
       "value": "B=0.2",
       "element_group": "6",
-      "eponym": ""
+      "eponym": "",
+      "aka": [
+       "Back full dismount"
+      ]
      }
     ],
     "USAG-DP-2026": [
@@ -17925,7 +17930,11 @@
    "discipline": "WAG",
    "apparatus": "BB",
    "short_name": "Back salto ½ or full twist dismount",
-   "aka": [],
+   "aka": [
+    "Back half dismount",
+    "Back ½ dismount",
+    "Back full dismount"
+   ],
    "eponym": "",
    "codes": {
     "USAG-XCEL-2022": [
@@ -17937,6 +17946,11 @@
       "value": "B",
       "element_group": "9",
       "eponym": "",
+      "aka": [
+       "Back half dismount",
+       "Back ½ dismount",
+       "Back full dismount"
+      ],
       "tags": {
        "acro": true,
        "flight": true,
@@ -42275,7 +42289,9 @@
    "aka": [
     "Toe-catch",
     "Hiccup",
-    "Toe shoot"
+    "Toe shoot",
+    "Toe-up to HB",
+    "Toe-catch to HB"
    ],
    "eponym": "",
    "codes": {
@@ -42302,7 +42318,9 @@
       "aka": [
        "Toe-catch",
        "Hiccup",
-       "Toe shoot"
+       "Toe shoot",
+       "Toe-up to HB",
+       "Toe-catch to HB"
       ],
       "tags": {
        "bar": "LB",
@@ -42323,7 +42341,9 @@
       "aka": [
        "Toe-catch",
        "Hiccup",
-       "Toe shoot"
+       "Toe shoot",
+       "Toe-up to HB",
+       "Toe-catch to HB"
       ],
       "tags": {
        "bar": "LB",
@@ -45133,6 +45153,9 @@
       "value": "B",
       "element_group": "1",
       "eponym": "",
+      "aka": [
+       "Cut catch"
+      ],
       "tags": {
        "bar": "LB",
        "kip": true,
@@ -45149,6 +45172,9 @@
       "value": "B",
       "element_group": "1",
       "eponym": "",
+      "aka": [
+       "Cut catch"
+      ],
       "tags": {
        "bar": "LB",
        "kip": true,
@@ -47850,6 +47876,7 @@
    "apparatus": "UB",
    "short_name": "Clear hip to handstand",
    "aka": [
+    "Clear hip handstand",
     "Free hip to handstand"
    ],
    "eponym": "",
@@ -47863,6 +47890,9 @@
       "value": "C",
       "element_group": "3",
       "eponym": "",
+      "aka": [
+       "Clear hip handstand"
+      ],
       "tags": {
        "bar": "either",
        "cast_sr": true,

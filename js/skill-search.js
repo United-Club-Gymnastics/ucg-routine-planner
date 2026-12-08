@@ -106,6 +106,8 @@ function add(disc, list, index = {}) {
     // WG names say only "flic-flac": "back handspring" (searched as "back flicflac handspring") finds them too.
     if (s.tokens.includes('flicflac') && !s.tokens.includes('fwd')) s.tokens.push(...['bwd', 'handspring'].filter((w) => !s.tokens.includes(w)));
     s.nameTokens = tokens(`${s.label} ${s.notation || ''}`); // ranking: a match in the name beats one only in the note
+    s.ownTokens = tokens(`${s.name} ${s.notation || ''}`); // the name without its eponym (ranking counts that as one word)
+    s.epoTokens = tokens(s.eponym || '');
     s.akaTokens = s.aka.map((a) => tokens(a)); // other names count as the name
     s.boxTokens = tokens(s.box); // "7.104" or "I.75" finds the skill
     (byApp[`${disc}.${s.app}`] ||= []).push(s);
@@ -117,7 +119,16 @@ function add(disc, list, index = {}) {
 
 // Example routines (T&T, MAG Developmental / Intermediate, WAG Xcel) load with those disciplines.
 export let EXAMPLES = [];
-const examples = () => import('./data/examples.js').then((m) => (EXAMPLES = m.EXAMPLES));
+// How many example routines use each skill: search puts common skills first (see extra).
+const USES = new Map();
+const examples = () =>
+  import('./data/examples.js').then((m) => {
+    if (EXAMPLES === m.EXAMPLES) return;
+    EXAMPLES = m.EXAMPLES;
+    for (const e of EXAMPLES)
+      for (const s of [...(e.skills || []), ...(e.passes || []).flatMap((p) => p.skills || p)])
+        if (s?.skillId) USES.set(s.skillId, (USES.get(s.skillId) || 0) + 1);
+  });
 
 /**
  * Skills a UCG Code retired into another (retired id -> replacement): routines saved with the old
@@ -213,7 +224,18 @@ const FREE = new Set(['salto', 'saltos', 'somersault', 'or', 'also', 'with', 'w'
 const MULTI = new Set(['dbl', 'triple', 'tpl', 'quad', 'quadruple']);
 const cost = (names, q) => names.reduce((c, t) => (q.some((w) => t.startsWith(w)) ? c : c + (FREE.has(t) ? 0 : MULTI.has(t) ? 3 : 1)), 0);
 // The closest of the skill's name and its other names (box numbers don't count as extra words).
-const extra = (s, q) => Math.min(cost(s.nameTokens, q), ...s.akaTokens.map((a) => cost(a, q)));
+// An eponym not typed is one word however long ("Dussier/Liu" is not two steps away). A name
+// holding every typed word beats one that needs words from another name ("toe-up to HB": the
+// skill called "Toe-up to HB", before one called "Toe up" whose Code name says "to HB").
+// Skills used in the example routines are the common ones: up to one word closer (a back giant
+// before a Healy).
+function extra(s, q) {
+  const epo = s.epoTokens.length && !s.epoTokens.some((t) => q.some((w) => hit(w, t))) ? 1 : 0;
+  const names = [[s.ownTokens, s.nameTokens, epo], ...s.akaTokens.map((a) => [a, a, 0])]; // [what costs, what can match, eponym]
+  const covering = names.filter(([, all]) => q.every((w) => all.some((t) => hit(w, t))));
+  const best = covering.length ? Math.min(...covering.map(([ts, , e]) => cost(ts, q) + e)) : 1 + Math.min(...names.map(([ts, , e]) => cost(ts, q) + e));
+  return best - Math.min(1, (USES.get(s.id) || 0) / 10);
+}
 
 // Matching a typed-in name to a listed skill (e.g. routines brought over from another
 // planner). The caller narrows the list first (same value and element group). Within it,

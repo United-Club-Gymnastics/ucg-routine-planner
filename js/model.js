@@ -5,7 +5,7 @@ import * as wag from './scoring/wag.js';
 import * as tt from './scoring/tt.js';
 import { XCEL_SR, XCEL_VP } from './data/xcel.js';
 import { findSkill, wagSkillAllowed } from './skill-search.js';
-import { DECADES, DECADE_LABELS, DEFAULT_DECADE, MASTERS_LETTERS, countingTotal } from './scoring/masters.js';
+import { DECADES, DECADE_LABELS, DEFAULT_DECADE, MASTERS_LETTERS, countingTotal, mastersLetter } from './scoring/masters.js';
 
 export { DECADES, DECADE_LABELS, DEFAULT_DECADE };
 export const round1 = (n) => Math.round(n * 10) / 10;
@@ -306,6 +306,22 @@ export function updateChangedValues(e, evId = null) {
   }
   if (n) e.catalog = SKILLS_VERSION;
   return n;
+}
+
+/**
+ * How many counting skills of each value, lowest first: "3A, 2B, 3C" (WAG Rules Team, 2026-12).
+ * Only the skills the routine highlights as counting; skills without a value are left out.
+ */
+const TALLY_ORDER = ['Sub-A', ...MASTERS_LETTERS];
+export function countingTally(items) {
+  const n = new Map();
+  for (const it of items || []) {
+    if (it.status !== 'counting' || it.flag === 'over') continue;
+    const l = mastersLetter(String(it.letter || '').trim());
+    if (l) n.set(l, (n.get(l) || 0) + 1);
+  }
+  const rank = (l) => (TALLY_ORDER.includes(l) ? TALLY_ORDER.indexOf(l) : TALLY_ORDER.length);
+  return [...n].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b)).map(([l, c]) => `${c}${l}`).join(', ');
 }
 
 export const blankSkill = () => ({ name: '', letter: '', eg: '' });
