@@ -1,7 +1,7 @@
 {
  "discipline": "MAG",
- "version": "374557f6267b",
- "built": "2026-11-10",
+ "version": "a1121cd7915e",
+ "built": "2026-12-10",
  "aliases": {
   "WG-FX-I-1": [
    "MAG-FX-0001"
@@ -962,11 +962,9 @@
   "UCGM-mag-HB-swing-to-1-2-turn-minimum-45-above-horizontal": [
    "MAG-HB-0166"
   ],
-  "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount": [
-   "MAG-HB-0167"
-  ],
   "UCGM-mag-HB-underswing-piked-straddled-or-free-dismount-also-with-half-t": [
-   "MAG-HB-0168"
+   "MAG-HB-0168",
+   "MAG-HB-0170"
   ],
   "WG-HB-II-114": [
    "MAG-HB-0169"
@@ -2073,6 +2071,10 @@
   "UCG-PH-single-leg-stockli": [
    "MAG-PH-0109"
   ],
+  "UCGM-mag-PH-single-leg-stockli-or-simple-swiss": [
+   "MAG-PH-0109",
+   "MAG-PH-0136"
+  ],
   "UCG-PH-single-leg-travel": [
    "MAG-PH-0110"
   ],
@@ -2193,9 +2195,6 @@
   ],
   "UCGM-mag-PH-second-scissor-backwards-in-direct-succession": [
    "MAG-PH-0135"
-  ],
-  "UCGM-mag-PH-single-leg-stockli-or-simple-swiss": [
-   "MAG-PH-0136"
   ],
   "UCGM-mag-PH-circle-with-travel-sideways-to-rear-support": [
    "MAG-PH-0137"
@@ -3130,11 +3129,15 @@
   ],
   "UCGM-mag-PB-backward-roll-to-l-with-straight-body": [
    "MAG-PB-0192"
+  ],
+  "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount": [
+   "MAG-HB-0148"
   ]
  },
  "merged": {
   "MAG-PB-0193": "MAG-PB-0192",
   "MAG-PH-0127": "MAG-PH-0115",
-  "MAG-PB-0220": "MAG-PB-0191"
+  "MAG-PB-0220": "MAG-PB-0191",
+  "MAG-HB-0167": "MAG-HB-0148"
  }
 }

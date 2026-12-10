@@ -1,0 +1,264 @@
+{
+  "code": "WG-MAG-2025",
+  "about": "What the WG MAG Code says makes a body position, a hold and a body shape count, with the angle limits it judges them by: the general rules for every apparatus and the rings and high bar ones. Own words; digest of positions.md. 'cite' is the printed page and article. Read by the motion descriptions (skill_catalog/motion/) and by gym-auto-judge for its position limits. Angles are in degrees; a band [a, b] means more than a, up to b.",
+  "angle_bands": {
+    "hold_position": {
+      "what": "deviation of a held position from the perfect position (body, arms or legs off horizontal or vertical)",
+      "none_up_to": 5, "small": [5, 20], "medium": [20, 45], "not_recognized_over": 45,
+      "cite": "p. 19 §9.2.9; p. 16 §7.4.5m; p. 61 §12.2.2.5a"
+    },
+    "rings_rise_above_hold": {
+      "what": "on rings, how far the shoulders or body overshoot the ideal hold height while entering it (swing to hold, or a press)",
+      "measured": "the angle of the line joining each ring's base and the shoulder center",
+      "none_up_to": 5, "small": [5, 20], "medium": [20, 45], "not_recognized_over": 45,
+      "if_not_recognized": "the movement gets no value and a 0.5 deduction, but the final hold can still count on its own",
+      "cite": "p. 20 §9.2.14; p. 60 §12.2.1.4; p. 61 §12.2.3.3"
+    },
+    "bend_in_holds_and_presses": {
+      "what": "arms (or body, where it should be straight) bending during a hold or a strength press",
+      "small": [0, 15], "medium": [15, 30], "large": [30, 45], "not_recognized_over": 45,
+      "cite": "p. 19 §9.2.8"
+    },
+    "bend_general": {
+      "what": "bending of arms, legs or body during any other element",
+      "small": [0, 45], "medium": [45, 90], "large_and_not_recognized_over": 90,
+      "cite": "p. 18 §9.2.7"
+    },
+    "swing_to_handstand": {
+      "what": "deviation from a perfect handstand at the end of, or passing through, a swing element",
+      "none_up_to": 15, "small": [15, 30], "medium": [30, 45], "not_recognized_over": 45,
+      "cite": "p. 19 §9.2.12a, §9.2.13"
+    },
+    "swing_end_position": {
+      "what": "any swing element ending more than this far from its perfect or prescribed end position",
+      "not_recognized_over": 45,
+      "cite": "p. 16 §7.4.5k; p. 136 App. A.2b"
+    },
+    "leg_lowering": {
+      "what": "legs dropping from where they started during an element to handstand or to a hold",
+      "deductions": [{"up_to": 15, "deduction": 0.1}, {"up_to": 30, "deduction": 0.3}, {"up_to": 45, "deduction": 0.5}],
+      "not_recognized_over": 45,
+      "cite": "p. 21 §9.3.2d; p. 61 §12.2.3.4"
+    },
+    "twist": {
+      "what": "twist short of, or past, what the element names",
+      "not_recognized_over": 90,
+      "cite": "p. 16 §7.4.5k; p. 136 App. A.2a"
+    },
+    "swing_to_strength_arm_bend": {
+      "what": "on rings, arm bend in a swing to a strength hold",
+      "not_recognized_over": 90, "deduction": 0.5,
+      "if_not_recognized": "the final hold can still count on its own",
+      "cite": "p. 62 §12.2.3.12"
+    },
+    "press_from_hang_bend": {
+      "what": "on rings, bending the arms or body while pressing up out of a hang",
+      "not_recognized_over": 45, "deduction": 0.5,
+      "cite": "p. 61 §12.2.3.5"
+    }
+  },
+  "hold": {
+    "seconds": 2,
+    "starts_when": "the whole body, shoulders and feet included, has come to a stop",
+    "short_of_2_s": "medium deduction", "no_stop": "large deduction and not recognized",
+    "reached": "directly, on straight arms, without adjusting the position",
+    "cite": "p. 20 §9.2.15; p. 61 §12.2.3.1; p. 60 §12.2.1.8a"
+  },
+  "shapes": {
+    "straight": {"rule": "shoulders, hips and ankles in one line (slight bend allowed while moving)", "becomes_piked_over_hip_flexion": 45, "cite": "p. 136 App. A.3a"},
+    "piked": {"rule": "knees straight, hips bent at least 90", "min_hip_flexion": 90, "becomes_tucked_over_knee_flexion": 45, "cite": "p. 136 App. A.3b"},
+    "tucked": {"rule": "hips and knees each bent at least 90, knees to the chest", "min_hip_flexion": 90, "min_knee_flexion": 90, "cite": "p. 136 App. A.3c"},
+    "straddled": {"rule": "legs apart as far as the element allows", "cite": "p. 136 App. A.3e"},
+    "handstand": {"rule": "body perfectly in line, no arch", "cite": "p. 136 App. A.3g"},
+    "distinct": {"rule": "the salto shape must be unmistakable; an element is valued as performed (e.g. a straight element done clearly piked)", "cite": "p. 136 App. A.3f; p. 16 §7.4.5e"},
+    "legs_apart_rings": {"rule": "on rings no front-back leg split in any element, and no legs apart in crosses, swallows and handstands", "cite": "p. 20 §9.3.2a"}
+  },
+  "rings": {
+    "measure": {"rule": "hold angles use the line joining each ring's base and the shoulder center", "cite": "p. 60 §12.2.1.4"},
+    "positions": {
+      "hang": {"wg_term": "hang", "rule": "the routine begins motionless in a hang, arms and body straight and pointing straight down", "cite": "p. 60 §12.2.1.1-2"},
+      "support_scale": {"wg_term": "support scale (planche)", "shoulders_vs_rings": "wholly above the top of the rings", "body": "straight and horizontal",
+                        "not_defining": ["arm width", "hands turned out"], "cite": "pp. 61-62 §12.2.3.7"},
+      "swallow": {"wg_term": "support scale at ring height (swallow, maltese)", "shoulders_vs_rings": "shoulder center even with the ring bases", "body": "straight and horizontal",
+                  "arms": "wide, not touching the body (touching: small deduction; leaning on the body: medium)", "cite": "p. 61 §12.2.3.6; element II.10"},
+      "inverted_swallow": {"wg_term": "inverted swallow", "body": "horizontal, face up, at ring height", "cite": "element II.11 (named only; the rules text gives no further definition)"},
+      "hanging_scale_rearways": {"wg_term": "hanging scale rearways (back lever)", "body": "horizontal, face down, hanging", "cite": "element II.7; p. 136 App. A.3h"},
+      "hanging_scale_frontways": {"wg_term": "hanging scale frontways (front lever)", "body": "horizontal, face up, hanging", "cite": "element II.13; p. 136 App. A.3h"},
+      "cross": {"wg_term": "cross", "arms": "horizontal", "not_recognized": "shoulder angle off by more than 45", "cite": "p. 136 App. A.3h; p. 61 §12.2.2.5a"},
+      "l_cross": {"wg_term": "L-cross", "arms": "horizontal", "legs": "horizontal", "cite": "element II.15; p. 136 App. A.3h"},
+      "v_cross": {"wg_term": "V-cross", "arms": "horizontal", "legs": "vertical", "cite": "element II.15; p. 61 §12.2.2.5d"},
+      "inverted_cross": {"wg_term": "inverted cross", "arms": "horizontal", "body": "vertical, head down", "cite": "element II.4; p. 136 App. A.3h"},
+      "l_sit": {"wg_term": "L-sit", "legs": "horizontal", "cite": "element II.1; p. 136 App. A.3h"},
+      "v_sit": {"wg_term": "V-sit", "legs": "vertical", "cite": "element II.2; p. 61 §12.2.2.5d"},
+      "handstand": {"wg_term": "handstand", "body": "in line, no arch", "cite": "p. 136 App. A.3g"}
+    },
+    "unlisted_holds": {"rule": "holding a position that is not an element for at least 2 s is deducted every time", "examples": ["inverted pike hang", "dorsal (German) hang", "inverted hang"], "cite": "p. 60 §12.2.1.7"},
+    "movements": {
+      "press_between_holds": {"rule": "the body must travel clearly, farther than its own width; otherwise only the final hold counts", "cite": "p. 62 §12.2.3.9"},
+      "press_from_hang": {"rule": "slow, straight arms, straight body, from a vertical still hang", "cite": "p. 61 §12.2.3.5"},
+      "kip": {"rule": "starts from a deep fold at the hips and swings open; a kip done slowly by strength is deducted", "cite": "p. 62 §12.2.3.10"},
+      "slow_roll": {"rule": "rolls at an even slow speed with the body straight throughout (Azarian type)", "cite": "p. 62 §12.2.3.11"},
+      "nakayama": {"rule": "slow, passing through a full back lever", "cite": "p. 62 §12.2.3.8"},
+      "jonasson_yamawaki": {"rule": "one continuous movement with the shoulders above ring height; a clear support phase means not recognized", "cite": "p. 61 §12.2.3.2"},
+      "swing_reversing_into_hold": {"rule": "a swing that has to reverse direction to reach its hold (for example a front uprise ending in a swallow or in an inverted cross) counts as two elements", "cite": "p. 61 §12.2.2.5c"},
+      "press_needs_recognized_hold": {"rule": "a press or lift from a hold counts only if that hold was recognized and stopped", "cite": "p. 61 §12.2.2.5b; p. 19 §9.2.10"},
+      "dorsal_hang_to_cross": {"rule": "a cross straight from a dorsal hang keeps the plain cross value", "cite": "p. 61 §12.2.2.5g"}
+    }
+  },
+  "illustrations": {"rule": "where an element's drawing and its text disagree, the text wins", "cite": "p. 136 App. A.1"},
+  "hb": {
+    "positions": {
+      "hang": {
+        "wg_term": "hang",
+        "rule": "the exercise begins once the feet leave the floor to reach a hang on the bar, still or already swinging, by jumping or being lifted",
+        "cite": "p. 114 §15.2.1.1"
+      },
+      "dorsal_hang": {
+        "wg_term": "dorsal hang (hang rearways)",
+        "rule": "named only: hanging with the bar behind the back and the arms stretched behind",
+        "cite": "elements II.2, III.79, III.80 (named only)"
+      },
+      "support": {
+        "wg_term": "support",
+        "rule": "named only: upright above the bar on straight arms",
+        "cite": "elements I.9, III.13, III.103 (named only)"
+      },
+      "rear_support": {
+        "wg_term": "support rearways",
+        "rule": "named only: support with the bar behind the body",
+        "cite": "element III.80 (named only)"
+      },
+      "handstand": {
+        "wg_term": "handstand",
+        "rule": "in line, no arch; on high bar the through-handstand bands below apply",
+        "cite": "p. 136 App. A.3g; p. 114 §15.2.1.2b"
+      }
+    },
+    "grips": {
+      "over": {
+        "wg_term": "overgrip (ovgr.)",
+        "cite": "elements III.64, III.70 (named only)"
+      },
+      "under": {
+        "wg_term": "undergrip (ungr.)",
+        "cite": "elements I.26, I.43, III.65 (named only)"
+      },
+      "mixed": {
+        "wg_term": "mixed grip (mixt.)",
+        "rule": "one hand in overgrip, the other in undergrip",
+        "cite": "elements I.2, I.14, III.76 (named only)"
+      },
+      "el": {
+        "wg_term": "el-grip, double el-grip",
+        "rule": "both hands in el-grip, the arms turned in so the shoulders turn through",
+        "cite": "elements I.15, I.68, III.63 (named only)"
+      },
+      "mixed_el": {
+        "wg_term": "mixed el-grip",
+        "rule": "one hand in el-grip; an element ending in double el-grip is worth one letter more than the same element ending with one hand in el-grip",
+        "cite": "element I.51; p. 115 §15.2.2.3c"
+      },
+      "any_grip": {
+        "rule": "unless the table says otherwise, a wrong or unusual grip, starting a flight element in any grip, and catching it in any grip keep the element's value and number; releases started in el-grip, and dismounts started in el-grip or out of a dorsal hang, keep the value they have in an ordinary grip",
+        "cite": "p. 115 §15.2.2.3b, d, e; p. 116 §15.2.2.4"
+      }
+    },
+    "angle_bands": {
+      "through_handstand": {
+        "what": "angle past (or short of) handstand in Adlers, Stalders, Endos, half turns and similar",
+        "none_up_to": 15,
+        "small": [15, 30],
+        "medium": [30, 60],
+        "large": [60, 90],
+        "not_recognized_over": 90,
+        "cite": "p. 114 §15.2.1.2b"
+      },
+      "through_handstand_turns": {
+        "what": "the same for turns that end in a mixed el-grip or an el-grip, the Quast and the flying giant",
+        "none_up_to": 30,
+        "small": [30, 60],
+        "medium": [60, 90],
+        "not_recognized_over": 90,
+        "cite": "p. 114 §15.2.1.2b"
+      }
+    },
+    "movements": {
+      "swing_only": {
+        "rule": "the whole exercise is swinging, with no stops or pauses; a backswing to handstand that only reverses and swings back down is deducted 0.3 each time",
+        "cite": "p. 114 §15.2.1.2a; p. 115 §15.2.1.2d"
+      },
+      "flight": {
+        "rule": "a flight element shows a clear rise of the body while off the bar; a flight element still counts when a clear hang is shown before a fall",
+        "cite": "p. 115 §15.2.1.2c; p. 116 §15.2.2.11"
+      },
+      "salto_over_bar": {
+        "rule": "a flight element with a salto over the bar must be followed by a giant swing, or 0.3 off",
+        "cite": "p. 115 §15.2.1.2e"
+      },
+      "adler_entry": {
+        "rule": "Adler elements need not start from handstand",
+        "cite": "p. 115 §15.2.1.2f"
+      },
+      "turn_elements_split": {
+        "rule": "Kips, Endos, Stalders and Weilers with a turn count as two elements (circle, then turn), except the Stalder Rybalko",
+        "cite": "p. 115 §15.2.2.3f"
+      },
+      "hop": {
+        "rule": "a hop with a turn starts turning in the hop, and the second hand catches only once the turn is done (the first may catch earlier); the hop is over when both hands are back on the bar",
+        "cite": "p. 115 §15.2.2.3g"
+      },
+      "quast_rybalko": {
+        "rule": "a hop you can see, and a smooth turn made in the air rather than pivoting on one arm; the Rybalko finishes in el-grip with one hand or both; a hop turn beyond one and a half turns is forbidden, whether from a giant or a Stalder",
+        "cite": "pp. 115-116 §15.2.2.3h"
+      },
+      "one_hand_turn": {
+        "rule": "a turn on one hand is finished when the second hand catches the bar",
+        "cite": "p. 116 §15.2.2.3j"
+      },
+      "feet_on_bar": {
+        "rule": "Rybalko or Piatti from a Stalder with the legs together, and Piatti-style elements from a stoop circle with the feet on the bar, are not allowed; any other skill done on or out of the feet on the bar is deducted as illegal",
+        "cite": "p. 116 §15.2.2.3i, k; p. 117 §15.3"
+      },
+      "el_grip_giant": {
+        "rule": "a Russian or el-grip giant straight after an Adler (or after turning into el-grip) counts only once the body has passed over the bar with the hands still in el-grip; nothing more is needed",
+        "cite": "p. 116 §15.2.2.8, 13"
+      },
+      "endo_el_grip": {
+        "rule": "the el-grip Endo begins in an el-grip handstand and finishes by passing over the bar, still in el-grip",
+        "cite": "p. 116 §15.2.2.12"
+      },
+      "continue_direction": {
+        "rule": "Adlers, Endos, Stalders and Weilers must keep going over the bar the way they set out",
+        "cite": "p. 116 §15.2.2.17"
+      },
+      "half_turn_catch": {
+        "rule": "a flight element with a half turn to mixed el-grip has over half the turn done at the catch, or it is deducted",
+        "cite": "p. 116 §15.2.2.14"
+      },
+      "short_turn_release": {
+        "rule": "a Tkatchev or Yamawaki with half turn caught without enough turn and carried on to handstand, or straight into a release, gets no value",
+        "cite": "p. 116 §15.2.2.7"
+      },
+      "yamawaki": {
+        "rule": "straight as it passes the vertical over the bar; bent over 45° is valued B",
+        "cite": "p. 116 §15.2.2.10"
+      },
+      "tkatchev_straight": {
+        "rule": "straight until the catch; bent over 45° as the feet cross the bar makes it the piked Tkatchev (C); bending after the bar keeps the D with execution deductions",
+        "cite": "p. 116 §15.2.2.18"
+      },
+      "zou_li_min": {
+        "rule": "more than 90° short on the first full turn: not recognized, and not devalued to the one-arm front giant",
+        "cite": "p. 116 §15.2.2.9"
+      },
+      "stoop_straddle_cut_entry": {
+        "rule": "the stoop circle forward to straddle cut (III.103) may begin from a giant or a forward swing, whatever the entry angle",
+        "cite": "p. 116 §15.2.2.15"
+      }
+    },
+    "plane": {
+      "rule": "deviating from the plane of movement: up to 15° small, more than 15° medium",
+      "cite": "p. 117 §15.3"
+    }
+  }
+}

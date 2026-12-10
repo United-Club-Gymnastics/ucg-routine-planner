@@ -2,13 +2,13 @@
  "schema_version": "0.3.0",
  "code": "UCG-MASTERS-MAG",
  "discipline": "MAG",
- "edition": "2026-11-23",
- "built": "2026-11-23",
+ "edition": "2026-12-10",
+ "built": "2026-12-10",
  "source": {
   "kind": "authored",
   "document": "Masters/UCG Masters MAG CoP.svg",
   "repo": "nssharpe/ucg-code-of-points",
-  "commit": "7b345df5a716906e5b63a09dc3b0d31aa1e3997f"
+  "commit": "d526248efaa907e24fa331c8fbcfe7bdf699cb84"
  },
  "records": [
   {
@@ -539,7 +539,7 @@
   {
    "id": "UCGM-mag-PH-reverse-stockli-with-270-turn-from-one-pommel-rendon",
    "apparatus": "PH",
-   "number": "1",
+   "number": "25",
    "page": 4,
    "description": "Reverse stockli with 270° turn from one pommel",
    "value": "C",
@@ -552,7 +552,7 @@
   {
    "id": "UCGM-mag-PH-reverse-st-ckli-with-360-t-using-side-support",
    "apparatus": "PH",
-   "number": "2",
+   "number": "26",
    "page": 4,
    "description": "Reverse Stöckli with 360° t. using side support",
    "value": "C",
@@ -566,7 +566,7 @@
   {
    "id": "UCGM-mag-PH-from-support-on-end-russian-wendeswing-fwd-to-cross-support-",
    "apparatus": "PH",
-   "number": "3",
+   "number": "27",
    "page": 4,
    "description": "From support on end, Russian wendeswing fwd. to cross support on far pommel + leather",
    "value": "C",
@@ -580,7 +580,7 @@
   {
    "id": "UCGM-mag-PH-half-spindle-over-one-pommel-handstand-dismount",
    "apparatus": "PH",
-   "number": "4",
+   "number": "28",
    "page": 4,
    "description": "From circles or flairs with one pommel between hands, ½ spindle through handstand and dismount",
    "value": "C",
@@ -594,7 +594,7 @@
   {
    "id": "UCGM-mag-PH-double-scissor-fwd-with-travel-swd-and-1-2-turn",
    "apparatus": "PH",
-   "number": "5",
+   "number": "29",
    "page": 4,
    "description": "Double Scissor fwd with travel swd. and ½ turn",
    "value": "D",
@@ -607,7 +607,7 @@
   {
    "id": "UCGM-mag-PH-reverse-st-ckli-with-360-t-on-the-leather-between-the-pommel",
    "apparatus": "PH",
-   "number": "6",
+   "number": "30",
    "page": 4,
    "description": "Reverse Stöckli with 360° t. on the leather between the pommels",
    "value": "D",
@@ -621,7 +621,7 @@
   {
    "id": "UCGM-mag-PH-half-spindle-to-handstand-dismount-from-over-the-handles",
    "apparatus": "PH",
-   "number": "7",
+   "number": "31",
    "page": 4,
    "description": "From circles or flairs with both pommels between hands, ½ spindle through handstand and dismount",
    "value": "D",
@@ -635,7 +635,7 @@
   {
    "id": "UCGM-mag-PH-3-4-kehr-to-one-pommel-3-4-sohn-to-immediate-3-4-reverse-sto",
    "apparatus": "PH",
-   "number": "8",
+   "number": "32",
    "page": 4,
    "description": "¾ Kehr to one pommel (¾ Sohn) to immediate ¾ Reverse Stockli",
    "value": "E",
@@ -647,7 +647,7 @@
   {
    "id": "UCGM-mag-PH-kehre-bwd-kehre-fwd-kehre-bwd-kehre-fwd-ganser",
    "apparatus": "PH",
-   "number": "9",
+   "number": "33",
    "page": 4,
    "description": "Kehre bwd, kehre fwd, kehre bwd, kehre fwd",
    "value": "E",
@@ -1196,7 +1196,7 @@
   {
    "id": "UCGM-mag-PB-bwd-roll-from-upper-arm-stretched",
    "apparatus": "PB",
-   "number": "1",
+   "number": "25",
    "page": 8,
    "description": "Bwd. roll from upper arm stretched",
    "value": "A",
@@ -1209,7 +1209,7 @@
   {
    "id": "UCGM-mag-PB-bwd-roll-from-upper-arm-to-support",
    "apparatus": "PB",
-   "number": "2",
+   "number": "26",
    "page": 8,
    "description": "Bwd. roll piked or stretched from upper arm to support",
    "value": "A",
@@ -1222,7 +1222,7 @@
   {
    "id": "UCGM-mag-PB-back-uprise-straddle-cut-to-upper-arm",
    "apparatus": "PB",
-   "number": "3",
+   "number": "27",
    "page": 8,
    "description": "Back uprise straddle cut to upper arm",
    "value": "A",
@@ -1236,7 +1236,7 @@
   {
    "id": "UCGM-mag-PB-straddle-l-2-s",
    "apparatus": "PB",
-   "number": "4",
+   "number": "28",
    "page": 8,
    "description": "Straddle L (2 s.)",
    "value": "A",
@@ -1250,7 +1250,7 @@
   {
    "id": "UCGM-mag-PB-piked-vault-with-hop-1-2-to-support-bent-arm",
    "apparatus": "PB",
-   "number": "5",
+   "number": "29",
    "page": 8,
    "description": "Piked vault with hop 1/2 to support bent arm",
    "value": "A",
@@ -1263,7 +1263,7 @@
   {
    "id": "UCGM-mag-PB-drop-kip",
    "apparatus": "PB",
-   "number": "6",
+   "number": "30",
    "page": 8,
    "description": "Drop kip",
    "value": "A",
@@ -1276,7 +1276,7 @@
   {
    "id": "UCGM-mag-PB-stutz-dismount-with-full-turn",
    "apparatus": "PB",
-   "number": "7",
+   "number": "31",
    "page": 8,
    "description": "Stutz dismount with full turn",
    "value": "A",
@@ -1290,7 +1290,7 @@
   {
    "id": "UCGM-mag-PB-reverse-cast-from-upper-arm",
    "apparatus": "PB",
-   "number": "8",
+   "number": "32",
    "page": 8,
    "description": "Reverse cast from upper arm",
    "value": "B",
@@ -1303,7 +1303,7 @@
   {
    "id": "UCGM-mag-PB-piked-vault-with-hop-1-2-to-support-straight-arm",
    "apparatus": "PB",
-   "number": "9",
+   "number": "33",
    "page": 8,
    "description": "Piked vault with hop 1/2 to support straight arm",
    "value": "B",
@@ -1316,7 +1316,7 @@
   {
    "id": "UCGM-mag-PB-stutz-to-support",
    "apparatus": "PB",
-   "number": "10",
+   "number": "34",
    "page": 8,
    "description": "Stutz to support",
    "value": "B",
@@ -1329,7 +1329,7 @@
   {
    "id": "UCGM-mag-PB-v-sit-2-s",
    "apparatus": "PB",
-   "number": "11",
+   "number": "35",
    "page": 8,
    "description": "V-sit (2 s.)",
    "value": "B",
@@ -1342,7 +1342,7 @@
   {
    "id": "UCGM-mag-PB-giant-swing-to-support",
    "apparatus": "PB",
-   "number": "12",
+   "number": "36",
    "page": 8,
    "description": "Giant swing to support",
    "value": "B",
@@ -1355,7 +1355,7 @@
   {
    "id": "UCGM-mag-PB-forward-giant-to-support",
    "apparatus": "PB",
-   "number": "13",
+   "number": "37",
    "page": 8,
    "description": "Forward giant to support",
    "value": "B",
@@ -1368,7 +1368,7 @@
   {
    "id": "UCGM-mag-PB-peach-1-2-to-hang",
    "apparatus": "PB",
-   "number": "14",
+   "number": "38",
    "page": 8,
    "description": "Felge (peach) ½ to hang",
    "value": "B",
@@ -1382,7 +1382,7 @@
   {
    "id": "UCGM-mag-PB-manna-2-s",
    "apparatus": "PB",
-   "number": "15",
+   "number": "39",
    "page": 8,
    "description": "Manna (2 s.)",
    "value": "C",
@@ -1669,22 +1669,10 @@
    "drawing": true
   },
   {
-   "id": "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount",
+   "id": "UCGM-mag-HB-jam-adler-to-el-grip-90",
    "apparatus": "HB",
    "number": "24",
    "page": 9,
-   "description": "Underswing (piked, straddled, or free) salto forward dismount",
-   "value": "ME",
-   "element_group": "IV",
-   "eponym": "",
-   "video": "https://www.youtube.com/watch?v=OISUvq3wt8Y",
-   "drawing": true
-  },
-  {
-   "id": "UCGM-mag-HB-jam-adler-to-el-grip-90",
-   "apparatus": "HB",
-   "number": "1",
-   "page": 10,
    "description": "Jam (Adler) to El grip >90°",
    "value": "A",
    "element_group": "III",
@@ -1697,7 +1685,7 @@
   {
    "id": "UCGM-mag-HB-jam-to-release-with-half-turn-to-swing-fwd-in-long-hang",
    "apparatus": "HB",
-   "number": "2",
+   "number": "25",
    "page": 10,
    "description": "Jam to release with half turn to swing fwd in long hang",
    "value": "A",
@@ -1711,7 +1699,7 @@
   {
    "id": "UCGM-mag-HB-voronin-from-kip-cast",
    "apparatus": "HB",
-   "number": "3",
+   "number": "26",
    "page": 10,
    "description": "Voronin from kip-cast",
    "value": "B",
@@ -1725,7 +1713,7 @@
   {
    "id": "UCGM-mag-HB-jam-adler-to-el-grip-45-90",
    "apparatus": "HB",
-   "number": "4",
+   "number": "27",
    "page": 10,
    "description": "Jam (Adler) to El grip 45°-90°",
    "value": "B",
@@ -1739,7 +1727,7 @@
   {
    "id": "UCGM-mag-HB-underswing-to-counter-salto-fwd-tucked",
    "apparatus": "HB",
-   "number": "5",
+   "number": "28",
    "page": 10,
    "description": "Underswing to counter salto fwd tucked",
    "value": "B",
@@ -1753,7 +1741,7 @@
   {
    "id": "UCGM-mag-HB-toe-on-to-counter-salto-fwd-tucked-also-with-1-2-twist-penn-",
    "apparatus": "HB",
-   "number": "6",
+   "number": "29",
    "page": 10,
    "description": "Toe on to counter salto fwd tucked, also with ½ twist",
    "value": "B",
@@ -1767,7 +1755,7 @@
   {
    "id": "UCGM-mag-HB-jam-adler-to-el-grip-0-45",
    "apparatus": "HB",
-   "number": "7",
+   "number": "30",
    "page": 10,
    "description": "Jam (Adler) to El grip 0-45°",
    "value": "C",
@@ -1781,7 +1769,7 @@
   {
    "id": "UCGM-mag-HB-toe-on-to-counter-salto-fwd-tucked-with-1-1-twist-penn-2",
    "apparatus": "HB",
-   "number": "8",
+   "number": "31",
    "page": 10,
    "description": "Toe on to counter salto fwd tucked with 1/1 twist",
    "value": "C",
@@ -1795,7 +1783,7 @@
   {
    "id": "UCGM-mag-HB-stoop-in-and-free-back-toss-to-dorsal-hang-and-1-1-turn-to-c",
    "apparatus": "HB",
-   "number": "9",
+   "number": "32",
    "page": 10,
    "description": "Stoop in and free back toss with full turn to below horizontal",
    "value": "E",
@@ -1809,7 +1797,7 @@
   {
    "id": "UCGM-mag-HB-double-salto-bwd-tucked-with-3-1-turns",
    "apparatus": "HB",
-   "number": "10",
+   "number": "33",
    "page": 10,
    "description": "Double salto bwd. tucked with 3/1 turns",
    "value": "E",
@@ -1823,7 +1811,7 @@
   {
    "id": "UCGM-mag-HB-salto-fwd-stretched-with-3-2-t-also-from-el-grip-meister",
    "apparatus": "HB",
-   "number": "11",
+   "number": "34",
    "page": 10,
    "description": "Salto fwd stretched with 3/2 t. also from el grip",
    "value": "G",
@@ -1833,6 +1821,19 @@
    "drawing": true,
    "main_id": "UCG-HB-salto-fwd-stretched-with-3-2-t-also-from-el-grip-meister",
    "added": "2026-10-06"
+  },
+  {
+   "id": "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount",
+   "apparatus": "HB",
+   "number": "24",
+   "page": 9,
+   "description": "Underswing (piked, straddled, or free) salto forward dismount",
+   "value": "ME",
+   "element_group": "IV",
+   "eponym": "",
+   "video": "https://www.youtube.com/watch?v=OISUvq3wt8Y",
+   "drawing": true,
+   "removed": "2026-12-10"
   },
   {
    "id": "UCGM-mag-PB-backward-roll-to-l-with-straight-body",
@@ -1851,9 +1852,11 @@
   }
  ],
  "redirects": {
-  "UCGM-mag-PB-backward-roll-to-l-with-straight-body": "UCGM-mag-PB-bwd-roll-from-upper-arm-to-support"
+  "UCGM-mag-PB-backward-roll-to-l-with-straight-body": "UCGM-mag-PB-bwd-roll-from-upper-arm-to-support",
+  "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount": "UCGM-mag-HB-underswing-to-counter-salto-fwd-tucked"
  },
  "retired": [
+  "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount",
   "UCGM-mag-PB-backward-roll-to-l-with-straight-body",
   "UCGM-mag-PH-name-tbd-pearce",
   "UCGM-mag-PH-spindle-to-handstand-dismount-from-over-the-handles"

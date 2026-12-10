@@ -1,17 +1,17 @@
 {
  "schema_version": "0.3.0",
- "built": "2026-12-08",
+ "built": "2026-12-10",
  "catalogs": {
-  "MAG": "374557f6267b",
+  "MAG": "a1121cd7915e",
   "WAG": "e4b3a3b025ba"
  },
  "sources": {
-  "nssharpe/gym-skill-extract": "aac5a042d0d597da3a996e68ab3631e8475446e5",
-  "nssharpe/ucg-code-of-points": "7b345df5a716906e5b63a09dc3b0d31aa1e3997f"
+  "nssharpe/gym-skill-extract": "ece434dc308435e50fe501b2c4a1af660de0bf61",
+  "nssharpe/ucg-code-of-points": "d526248efaa907e24fa331c8fbcfe7bdf699cb84"
  },
  "files": {
   "catalog/aliases_mag.json": {
-   "sha256": "a8d0093e6ea79a2d7ff402ba6d6baae8fc5868cd9b2a0e16796424a0584556ff",
+   "sha256": "98ca8d227e0ad4196b1578a85c2fc0cc5aa06714a9f45e9bcde64f40abdb2679",
    "schema": "aliases.schema.json"
   },
   "catalog/aliases_wag.json": {
@@ -19,7 +19,7 @@
    "schema": "aliases.schema.json"
   },
   "catalog/catalog_mag_public.json": {
-   "sha256": "6c590a71032a4d5cbed0536bceadd5b0c31cb93ca5db89458f96eb17e6d92a1c",
+   "sha256": "353ca64fe9a3ca652a354c5ae04328c4018892cea7073026d591ac29c3f1ee8d",
    "schema": "catalog.schema.json"
   },
   "catalog/catalog_wag_public.json": {
@@ -90,6 +90,10 @@
    "sha256": "ccf97ba88a10022407d31743194fdeab751abc3cf302a9793e7db1bd673f5abf",
    "schema": "digest.schema.json"
   },
+  "rules/WG-MAG-2025/digest/positions.json": {
+   "sha256": "d3757773e4cd000f007821f66a1df079c0e70e2167bd4bb72c7e4e986ef2f078",
+   "schema": "digest.schema.json"
+  },
   "rules/WG-WAG-2025/digest/changes.json": {
    "sha256": "2310f84455af9a45af7645ac1f3a4bbcb810936f42bf11ae020771229d2cde8e",
    "schema": "digest.schema.json"
@@ -131,11 +135,11 @@
    "sha256": "fa90ecc90307b3978e187e772db40e2a5cf0424ff4edd9b507ae9bab67e7c5c9"
   },
   "skills/ucg-mag.json": {
-   "sha256": "5df5f5979cfbc6f108f812f6b1bdaee49e7987d9919746869e9364c510ac0110",
+   "sha256": "679de525aa460506d8ac32bc5869f1d04eb8f3dc726d262ef761ee8da6a97077",
    "schema": "skill.schema.json"
   },
   "skills/ucg-masters-mag.json": {
-   "sha256": "0e1ec5c95156d1e472fe6fe40bb64fb5e55ef6a566b719b91fa627ca4f497f70",
+   "sha256": "7d1fad9ad215021475f5dfb8a06de80d8fd21a19fe78eec24c981bb6c87ed9ad",
    "schema": "skill.schema.json"
   },
   "skills/ucg-masters-vaults.json": {
@@ -143,11 +147,11 @@
    "schema": "vaults.schema.json"
   },
   "skills/ucg-masters-wag.json": {
-   "sha256": "48f28f630ce0f4409e9935e378443a2701fb3d0bc1cd03aca486840975f3dbbe",
+   "sha256": "d9090b7dddc198e6f452689e30e54038d4dbc7f2f535d0fd562a629f72be9ad6",
    "schema": "skill.schema.json"
   },
   "skills/ucg-wag.json": {
-   "sha256": "b0d0bf49807d38c260ce6d39411457c6939130866b8bfb8d4a9838a5f8f42aae",
+   "sha256": "db8421f1d8ce50278e98615bc6290c8b24bbd8a71c0a5e3ace8c38e58d77c71a",
    "schema": "skill.schema.json"
   },
   "skills/ucg_wag_skills_simplified.json": {
