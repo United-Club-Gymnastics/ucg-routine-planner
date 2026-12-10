@@ -1,7 +1,7 @@
 {
  "discipline": "MAG",
- "version": "374557f6267b",
- "built": "2026-11-10",
+ "version": "a1121cd7915e",
+ "built": "2026-12-10",
  "elements": [
   {
    "id": "MAG-FX-0001",
@@ -6158,14 +6158,14 @@
      {
       "rid": "UCGM-mag-HB-jam-adler-to-el-grip-90",
       "short_name": "Jam (Adler) to El grip >90°",
-      "number": "1",
+      "number": "24",
       "variant": 1,
       "value": "A",
       "element_group": "III",
       "eponym": "",
       "note": "",
       "video": "http://www.youtube.com/watch?v=JNIX3-OSbYE",
-      "page": 10
+      "page": 9
      }
     ]
    }
@@ -6195,7 +6195,7 @@
      {
       "rid": "UCGM-mag-HB-jam-to-release-with-half-turn-to-swing-fwd-in-long-hang",
       "short_name": "Jam to release with half turn to swing fwd in long hang",
-      "number": "2",
+      "number": "25",
       "variant": 1,
       "value": "A",
       "element_group": "III",
@@ -6232,7 +6232,7 @@
      {
       "rid": "UCGM-mag-HB-jam-adler-to-el-grip-45-90",
       "short_name": "Jam (Adler) to El grip 45°-90°",
-      "number": "4",
+      "number": "27",
       "variant": 1,
       "value": "B",
       "element_group": "III",
@@ -6269,7 +6269,7 @@
      {
       "rid": "UCGM-mag-HB-underswing-to-counter-salto-fwd-tucked",
       "short_name": "Underswing to counter salto fwd tucked",
-      "number": "5",
+      "number": "28",
       "variant": 1,
       "value": "B",
       "element_group": "IV",
@@ -6306,7 +6306,7 @@
      {
       "rid": "UCGM-mag-HB-toe-on-to-counter-salto-fwd-tucked-also-with-1-2-twist-penn-",
       "short_name": "Toe on to counter salto fwd tucked, also with ½ twist",
-      "number": "6",
+      "number": "29",
       "variant": 1,
       "value": "B",
       "element_group": "IV",
@@ -6343,7 +6343,7 @@
      {
       "rid": "UCGM-mag-HB-jam-adler-to-el-grip-0-45",
       "short_name": "Jam (Adler) to El grip 0-45°",
-      "number": "7",
+      "number": "30",
       "variant": 1,
       "value": "C",
       "element_group": "III",
@@ -6380,7 +6380,7 @@
      {
       "rid": "UCGM-mag-HB-toe-on-to-counter-salto-fwd-tucked-with-1-1-twist-penn-2",
       "short_name": "Toe on to counter salto fwd tucked with 1/1 twist",
-      "number": "8",
+      "number": "31",
       "variant": 1,
       "value": "C",
       "element_group": "IV",
@@ -6417,7 +6417,7 @@
      {
       "rid": "UCGM-mag-HB-stoop-in-and-free-back-toss-to-dorsal-hang-and-1-1-turn-to-c",
       "short_name": "Stoop in and free back toss with full turn to below horizontal",
-      "number": "9",
+      "number": "32",
       "variant": 1,
       "value": "E",
       "element_group": "III",
@@ -6454,7 +6454,7 @@
      {
       "rid": "UCGM-mag-HB-double-salto-bwd-tucked-with-3-1-turns",
       "short_name": "Double salto bwd. tucked with 3/1 turns",
-      "number": "10",
+      "number": "33",
       "variant": 1,
       "value": "E",
       "element_group": "IV",
@@ -6491,7 +6491,7 @@
      {
       "rid": "UCGM-mag-HB-salto-fwd-stretched-with-3-2-t-also-from-el-grip-meister",
       "short_name": "Salto fwd stretched with 3/2 t. also from el grip",
-      "number": "11",
+      "number": "34",
       "variant": 1,
       "value": "G",
       "element_group": "II",
@@ -6792,30 +6792,6 @@
    }
   },
   {
-   "id": "MAG-HB-0167",
-   "discipline": "MAG",
-   "apparatus": "HB",
-   "short_name": "Underswing (piked, straddled, or free) salto forward dismount",
-   "aka": [],
-   "eponym": "",
-   "codes": {
-    "UCG-MASTERS-MAG": [
-     {
-      "rid": "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount",
-      "short_name": "Underswing (piked, straddled, or free) salto forward dismount",
-      "number": "24",
-      "variant": 1,
-      "value": "ME",
-      "element_group": "IV",
-      "eponym": "",
-      "note": "",
-      "video": "https://www.youtube.com/watch?v=OISUvq3wt8Y",
-      "page": 9
-     }
-    ]
-   }
-  },
-  {
    "id": "MAG-HB-0168",
    "discipline": "MAG",
    "apparatus": "HB",
@@ -6880,6 +6856,21 @@
       "note": "",
       "video": "https://youtu.be/UMN43IoU5o0"
      }
+    ],
+    "UCG-MASTERS-MAG": [
+     {
+      "rid": "UCGM-mag-HB-underswing-piked-straddled-or-free-dismount-also-with-half-t",
+      "short_name": "Underswing (piked, straddled, or free) dismount, also with half turn",
+      "number": "22",
+      "variant": 1,
+      "value": "ME",
+      "element_group": "IV",
+      "eponym": "",
+      "relation": "covers_more",
+      "note": "",
+      "video": "https://youtu.be/UxPVh1NKTXc",
+      "page": 9
+     }
     ]
    }
   },
@@ -6908,7 +6899,7 @@
      {
       "rid": "UCGM-mag-HB-voronin-from-kip-cast",
       "short_name": "Voronin from kip-cast",
-      "number": "3",
+      "number": "26",
       "variant": 1,
       "value": "B",
       "element_group": "II",
@@ -11307,7 +11298,7 @@
      {
       "rid": "UCGM-mag-PB-back-uprise-straddle-cut-to-upper-arm",
       "short_name": "Back uprise straddle cut to upper arm",
-      "number": "3",
+      "number": "27",
       "variant": 1,
       "value": "A",
       "element_group": "I",
@@ -11344,7 +11335,7 @@
      {
       "rid": "UCGM-mag-PB-bwd-roll-from-upper-arm-stretched",
       "short_name": "Bwd. roll from upper arm stretched",
-      "number": "1",
+      "number": "25",
       "variant": 1,
       "value": "A",
       "element_group": "I",
@@ -11381,7 +11372,7 @@
      {
       "rid": "UCGM-mag-PB-bwd-roll-from-upper-arm-to-support",
       "short_name": "Bwd. roll piked or stretched from upper arm to support",
-      "number": "2",
+      "number": "26",
       "variant": 1,
       "value": "A",
       "element_group": "I",
@@ -11455,7 +11446,7 @@
      {
       "rid": "UCGM-mag-PB-piked-vault-with-hop-1-2-to-support-bent-arm",
       "short_name": "Piked vault with hop 1/2 to support bent arm",
-      "number": "5",
+      "number": "29",
       "variant": 1,
       "value": "A",
       "element_group": "II",
@@ -11492,7 +11483,7 @@
      {
       "rid": "UCGM-mag-PB-straddle-l-2-s",
       "short_name": "Straddle L (2 s.)",
-      "number": "4",
+      "number": "28",
       "variant": 1,
       "value": "A",
       "element_group": "II",
@@ -11529,7 +11520,7 @@
      {
       "rid": "UCGM-mag-PB-drop-kip",
       "short_name": "Drop kip",
-      "number": "6",
+      "number": "30",
       "variant": 1,
       "value": "A",
       "element_group": "III",
@@ -11566,7 +11557,7 @@
      {
       "rid": "UCGM-mag-PB-stutz-dismount-with-full-turn",
       "short_name": "Stutz dismount with full turn",
-      "number": "7",
+      "number": "31",
       "variant": 1,
       "value": "A",
       "element_group": "IV",
@@ -11603,7 +11594,7 @@
      {
       "rid": "UCGM-mag-PB-reverse-cast-from-upper-arm",
       "short_name": "Reverse cast from upper arm",
-      "number": "8",
+      "number": "32",
       "variant": 1,
       "value": "B",
       "element_group": "I",
@@ -11640,7 +11631,7 @@
      {
       "rid": "UCGM-mag-PB-piked-vault-with-hop-1-2-to-support-straight-arm",
       "short_name": "Piked vault with hop 1/2 to support straight arm",
-      "number": "9",
+      "number": "33",
       "variant": 1,
       "value": "B",
       "element_group": "II",
@@ -11677,7 +11668,7 @@
      {
       "rid": "UCGM-mag-PB-stutz-to-support",
       "short_name": "Stutz to support",
-      "number": "10",
+      "number": "34",
       "variant": 1,
       "value": "B",
       "element_group": "II",
@@ -11714,7 +11705,7 @@
      {
       "rid": "UCGM-mag-PB-v-sit-2-s",
       "short_name": "V-sit (2 s.)",
-      "number": "11",
+      "number": "35",
       "variant": 1,
       "value": "B",
       "element_group": "II",
@@ -11751,7 +11742,7 @@
      {
       "rid": "UCGM-mag-PB-giant-swing-to-support",
       "short_name": "Giant swing to support",
-      "number": "12",
+      "number": "36",
       "variant": 1,
       "value": "B",
       "element_group": "III",
@@ -11788,7 +11779,7 @@
      {
       "rid": "UCGM-mag-PB-forward-giant-to-support",
       "short_name": "Forward giant to support",
-      "number": "13",
+      "number": "37",
       "variant": 1,
       "value": "B",
       "element_group": "III",
@@ -11828,7 +11819,7 @@
      {
       "rid": "UCGM-mag-PB-peach-1-2-to-hang",
       "short_name": "Felge (peach) ½ to hang",
-      "number": "14",
+      "number": "38",
       "variant": 1,
       "value": "B",
       "element_group": "III",
@@ -11865,7 +11856,7 @@
      {
       "rid": "UCGM-mag-PB-manna-2-s",
       "short_name": "Manna (2 s.)",
-      "number": "15",
+      "number": "39",
       "variant": 1,
       "value": "C",
       "element_group": "II",
@@ -14599,6 +14590,21 @@
       "note": "",
       "video": "https://youtu.be/b4YJCs5dFtQ"
      }
+    ],
+    "UCG-MASTERS-MAG": [
+     {
+      "rid": "UCGM-mag-PH-single-leg-stockli-or-simple-swiss",
+      "short_name": "Single leg Stockli or \"Simple Swiss\"",
+      "number": "9",
+      "variant": 1,
+      "value": "ME",
+      "element_group": "I",
+      "eponym": "",
+      "relation": "covers_more",
+      "note": "",
+      "video": "https://youtu.be/BTdPNIU7IdM",
+      "page": 3
+     }
     ]
    }
   },
@@ -14850,7 +14856,7 @@
      {
       "rid": "UCGM-mag-PH-reverse-stockli-with-270-turn-from-one-pommel-rendon",
       "short_name": "Reverse stockli with 270° turn from one pommel",
-      "number": "1",
+      "number": "25",
       "variant": 1,
       "value": "C",
       "element_group": "II",
@@ -14887,7 +14893,7 @@
      {
       "rid": "UCGM-mag-PH-reverse-st-ckli-with-360-t-using-side-support",
       "short_name": "Reverse Stöckli with 360° t. using side support",
-      "number": "2",
+      "number": "26",
       "variant": 1,
       "value": "C",
       "element_group": "II",
@@ -14924,7 +14930,7 @@
      {
       "rid": "UCGM-mag-PH-from-support-on-end-russian-wendeswing-fwd-to-cross-support-",
       "short_name": "From support on end, Russian wendeswing fwd. to cross support on far pommel + leather",
-      "number": "3",
+      "number": "27",
       "variant": 1,
       "value": "C",
       "element_group": "III",
@@ -14962,7 +14968,7 @@
      {
       "rid": "UCGM-mag-PH-half-spindle-over-one-pommel-handstand-dismount",
       "short_name": "From circles or flairs with one pommel between hands, ½ spindle through handstand and dismount",
-      "number": "4",
+      "number": "28",
       "variant": 1,
       "value": "C",
       "element_group": "IV",
@@ -14999,7 +15005,7 @@
      {
       "rid": "UCGM-mag-PH-double-scissor-fwd-with-travel-swd-and-1-2-turn",
       "short_name": "Double Scissor fwd with travel swd. and ½ turn",
-      "number": "5",
+      "number": "29",
       "variant": 1,
       "value": "D",
       "element_group": "I",
@@ -15036,7 +15042,7 @@
      {
       "rid": "UCGM-mag-PH-reverse-st-ckli-with-360-t-on-the-leather-between-the-pommel",
       "short_name": "Reverse Stöckli with 360° t. on the leather between the pommels",
-      "number": "6",
+      "number": "30",
       "variant": 1,
       "value": "D",
       "element_group": "II",
@@ -15074,7 +15080,7 @@
      {
       "rid": "UCGM-mag-PH-half-spindle-to-handstand-dismount-from-over-the-handles",
       "short_name": "From circles or flairs with both pommels between hands, ½ spindle through handstand and dismount",
-      "number": "7",
+      "number": "31",
       "variant": 1,
       "value": "D",
       "element_group": "IV",
@@ -15111,7 +15117,7 @@
      {
       "rid": "UCGM-mag-PH-kehre-bwd-kehre-fwd-kehre-bwd-kehre-fwd-ganser",
       "short_name": "Kehre bwd, kehre fwd, kehre bwd, kehre fwd",
-      "number": "9",
+      "number": "33",
       "variant": 1,
       "value": "E",
       "element_group": "III",
@@ -15183,7 +15189,7 @@
      {
       "rid": "UCGM-mag-PH-3-4-kehr-to-one-pommel-3-4-sohn-to-immediate-3-4-reverse-sto",
       "short_name": "¾ Kehr to one pommel (¾ Sohn) to immediate ¾ Reverse Stockli",
-      "number": "8",
+      "number": "32",
       "variant": 1,
       "value": "E",
       "element_group": "II",

@@ -2,5 +2,6 @@
 // retired UCG / UCG Masters MAG skill id -> the skill it was merged into (routines saved with the old id open on it).
 export const REDIRECTS = {
   "UCG-PB-backward-roll-to-l-with-straight-body": "UCG-PB-bwd-roll-from-upper-arm-to-support",
-  "UCGM-mag-PB-backward-roll-to-l-with-straight-body": "UCGM-mag-PB-bwd-roll-from-upper-arm-to-support"
+  "UCGM-mag-PB-backward-roll-to-l-with-straight-body": "UCGM-mag-PB-bwd-roll-from-upper-arm-to-support",
+  "UCGM-mag-HB-underswing-piked-straddled-or-free-salto-forward-dismount": "UCGM-mag-HB-underswing-to-counter-salto-fwd-tucked"
 };

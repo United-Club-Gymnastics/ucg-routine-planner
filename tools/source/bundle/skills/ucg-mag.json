@@ -2,13 +2,13 @@
  "schema_version": "0.3.0",
  "code": "UCG-MAG-ADD",
  "discipline": "MAG",
- "edition": "2026-11-23",
- "built": "2026-11-23",
+ "edition": "2026-12-09",
+ "built": "2026-12-09",
  "source": {
   "kind": "authored",
   "document": "MAG/UCG MAG CoP.svg",
   "repo": "nssharpe/ucg-code-of-points",
-  "commit": "7b345df5a716906e5b63a09dc3b0d31aa1e3997f"
+  "commit": "d526248efaa907e24fa331c8fbcfe7bdf699cb84"
  },
  "records": [
   {
