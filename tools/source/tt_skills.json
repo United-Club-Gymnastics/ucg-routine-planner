@@ -501,21 +501,21 @@
    "name": "Tuck Jump",
    "fig": "--o",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
    "name": "Straddle Jump",
    "fig": "Straddle",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
    "name": "Pike Jump",
    "fig": "-->",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
@@ -571,7 +571,7 @@
    "name": "Seat Drop",
    "fig": "--/",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
@@ -676,7 +676,7 @@
    "name": "Return to Feet (from seat or doggy)",
    "fig": "ROF",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
@@ -1147,21 +1147,21 @@
    "name": "Tuck Jump",
    "fig": "--o",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
    "name": "Straddle Jump",
    "fig": "Straddle",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
    "name": "Pike Jump",
    "fig": "-->",
    "positions": {
-    "": 0.0
+    "": 0.1
    }
   },
   {
