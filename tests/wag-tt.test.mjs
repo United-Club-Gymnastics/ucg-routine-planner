@@ -94,6 +94,10 @@ test('Trampoline: DD total, repeats, level limits', () => {
   const nf = scoreTramp('nf', [t('Seat drop', 0), t('Seat drop', 0), t('Seat drop', 0)]);
   assert.equal(nf.items[1].status, 'counting'); // a 0.0 skill may be repeated once
   assert.equal(nf.items[2].status, 'repeat');
+  // CoP 2.2.1.4: position jumps may be repeated once even at 0.1; a 0.1 seat drop may not.
+  const jumps = scoreTramp('nf', [t('Tuck Jump', 0.1), t('Tuck Jump', 0.1), t('Tuck Jump', 0.1), t('Seat Drop', 0.1), t('Seat Drop', 0.1)]);
+  assert.deepEqual(jumps.items.map((s) => s.status), ['counting', 'counting', 'repeat', 'counting', 'repeat']);
+  assert.equal(jumps.total, 0.3);
 });
 test('Double mini: same skill in the same position gets no DD; pass limits', () => {
   const r = scorePasses('dmt', 'if', [[t('Barani tuck', 0.7), t('Back pike', 0.6)], [t('Barani tuck', 0.7), t('Back full', 0.9)]]);

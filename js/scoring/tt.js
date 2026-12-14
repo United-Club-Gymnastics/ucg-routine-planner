@@ -38,6 +38,9 @@ export function quarterSomersaults(notation) {
 // With no FIG shorthand, recognize a full (360°+) somersault by its name.
 const FLIP_NAME = /somersault|salto|\b(back|front) (tuck|pike|straight|layout)|barani|rudy|randy|\bfull\b(?! turn)|ball ?out|cody|porpoise|double|triple|half-in|full-in|\b1 1\/4\b/i;
 const NOT_FLIP = /jump|drop|turn\b|seat|swivel|return|cradle|cruise|3\/4/i;
+// Tuck, pike and straddle jumps (0.1 DD since the 11/2026 charts).
+const POSITION_JUMP = /^(tuck|pike|straddle) jump$/i;
+export const isPositionJump = (s) => POSITION_JUMP.test(String(s.name || '').trim()) || ['--o', '-->', 'Straddle'].includes(s.notation);
 export const isSalto = (s) => {
   const q = quarterSomersaults(s.notation);
   if (q) return q >= 4;
@@ -71,7 +74,8 @@ export function scoreTramp(level, skills = []) {
     const key = skillKey(s.name) || skillKey(s.notation);
     if (!key) continue;
     if (seen.has(key)) {
-      const ok = level === 'nf' && s.dd === 0 && !zeroRepeats.get(key);
+      // New Flyers (CoP 2.2.1.4): a 0.0 skill or a position jump may be repeated once.
+      const ok = level === 'nf' && (s.dd === 0 || isPositionJump(s)) && !zeroRepeats.get(key);
       if (ok) zeroRepeats.set(key, true);
       else {
         s.status = 'repeat';
@@ -118,7 +122,7 @@ export function scorePasses(event, level, passes = [[], []], starts = []) {
     for (const pos of sameStart ? [0, 1] : [1]) {
       const a = ps[0][pos];
       const b = ps[1][pos];
-      // (A repeated 0.0 skill, like a tuck jump, loses nothing, so it isn't flagged.)
+      // (A repeated 0.0 skill, like a doggy drop, loses nothing, so it isn't flagged.)
       if (a && b && a.status !== 'blank' && b.status !== 'blank' && b.dd > 0 && skillKey(a.name || a.notation) === skillKey(b.name || b.notation)) {
         b.status = 'repeat';
         b.repeatOf = pos;
