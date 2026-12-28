@@ -104,7 +104,7 @@ export function createCalculator({ form, fields, root, onChange = () => {} }) {
     // Developmental counts its 6 highest, the dismount among them or not.
     const order = level === 'dev' ? '<b>In the order performed</b>: only the 6 highest-valued skills.'
       : `<b>In the order performed, the dismount last</b>${event === 'fx' ? ' (on floor, the last acrobatic skill)' : ''}: only the dismount and the ${rowCount() - 1} highest-valued others.`;
-    const connect = links ? `<li>Connected skills: tap <b>Connect</b> between them for the ${event === 'hb' ? 'C + C' : 'connection'} bonus.</li>` : '';
+    const connect = links ? `<li>Connected skills: tap <b>Connect</b> between them for the connection bonus.</li>` : '';
     $('cp-skills-hint').innerHTML = `
       <ul class="cp-steps">
         <li>${order}</li>

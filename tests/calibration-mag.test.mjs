@@ -177,7 +177,7 @@ import { levelRules, stickBonus } from '../calibration/mag/calculator.js';
 test('stick bonus: by level, and at Advanced by the dismount\'s value; on vault, by flipping', () => {
   const v = (level, dismount) => stickBonus(level, 'pb', { dismount }).value;
   assert.deepEqual(['dev', 'int'].map((l) => [v(l, 'A'), v(l, 'D')]), [[0.1, 0.1], [0.1, 0.1]]);
-  assert.deepEqual(['Sub-A', 'A', 'B', 'C', 'E'].map((d) => v('adv', d)), [0, 0, 0.1, 0.2, 0.2]);
+  assert.deepEqual(['Sub-A', 'A', 'B', 'C', 'D', 'E'].map((d) => v('adv', d)), [0, 0, 0.1, 0.1, 0.2, 0.2]);
   assert.equal(stickBonus('adv', 'ph', { dismount: 'E' }).value, 0);
   const vt = (level, id) => stickBonus(level, 'vt', { vault: findVault(id, level) }).value;
   assert.deepEqual([vt('dev', '201'), vt('int', '201'), vt('int', '313'), vt('adv', '201'), vt('adv', '313')], [0.1, 0.1, 0.2, 0, 0.2]);
@@ -226,7 +226,7 @@ test('rules.js: the stable export list, and no DOM', async () => {
   for (const name of ['scoreEntry', 'bonusOptions', 'requirements', 'neutralOptions', 'neutralTotal', 'stickBonus', 'levelRules', 'LEVEL_TABS', 'LETTERS', 'ROMAN', 'APPARATUS', 'VAULTS', 'offeredAt', 'devBanned', 'findVault', 'LEVELS']) {
     assert.ok(name in rules, name);
   }
-  assert.equal(rules.stickBonus('adv', 'hb', { dismount: 'C' }).value, 0.2);
+  assert.equal(rules.stickBonus('adv', 'hb', { dismount: 'C' }).value, 0.1);
 });
 
 // A vault the level bans scores 0 (Developmental: flipping or round-off entry), stick and deductions too.

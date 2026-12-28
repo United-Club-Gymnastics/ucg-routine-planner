@@ -96,7 +96,8 @@
    "int": 0.1,
    "adv": {
     "B": 0.1,
-    "C": 0.2
+    "C": 0.1,
+    "D": 0.2
    },
    "not_on": [
     "PH"
@@ -232,9 +233,10 @@
  },
  "PB": {
   "change_of_direction_from_swing_handstand_deduction": false,
+  "change_of_direction_handstand_hold_s": 2,
   "empty_swings": {
    "dev": "any number",
-   "int": "one empty half swing into a peach, giant, cast or Moy",
+   "int": "any number of non-consecutive empty half swings",
    "adv": "WG"
   },
   "cite": "Breakdown"
@@ -242,7 +244,10 @@
  "HB": {
   "connection_bonus": {
    "CC_flight_to_flight": 0.1,
+   "DE_flight_to_flight": 0.2,
    "CC_in_bar_to_flight_or_back_no_intermediate_swing": 0.1,
+   "DE_in_bar_to_flight_or_back_no_intermediate_swing": 0.2,
+   "note": "DE: one skill D or higher, the other E or higher, either order. The Breakdown does not name D+D; it stays at the C+C tier (0.1), as in WG (decisions.md, 2026-12-27).",
    "levels": [
     "dev",
     "int",

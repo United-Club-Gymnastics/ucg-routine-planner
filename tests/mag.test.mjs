@@ -149,6 +149,24 @@ test('connection bonuses come from linked skills (typed-in counts are ignored)',
   assert.equal(twice.optionValues.connCC, 0.1);
 });
 
+test('high bar connections: C + C +0.1, D + E or higher +0.2, every level but Masters', () => {
+  const pair = (a, b, level = 'adv') => {
+    const r = scoreRoutine('hb', level, [{ ...s('One', ...a), link: true }, s('Two', ...b)]);
+    return [r.optionValues.connCC, r.optionValues.connDE, r.bonus];
+  };
+  assert.deepEqual(pair(['C', 2], ['C', 2]), [0.1, 0, 0.1]);
+  assert.deepEqual(pair(['C', 2], ['E', 2]), [0.1, 0, 0.1]);
+  assert.deepEqual(pair(['D', 2], ['D', 2]), [0.1, 0, 0.1]);
+  for (const level of ['dev', 'int', 'adv']) {
+    assert.deepEqual(pair(['D', 2], ['E', 2], level), [0, 0.2, 0.2]);
+    assert.deepEqual(pair(['E', 2], ['D', 3], level), [0, 0.2, 0.2]);
+  }
+  assert.deepEqual(pair(['F', 2], ['E', 2]), [0, 0.2, 0.2]);
+  assert.deepEqual(pair(['E', 3], ['E', 3]), [0, 0, 0]); // in bar to in bar
+  assert.deepEqual(pair(['B', 2], ['E', 2]), [0, 0, 0]);
+  assert.equal(scoreRoutine('hb', 'masters', [{ ...s('One', 'D', 2), link: true }, s('Two', 'E', 2)], {}, { decade: '30' }).bonus, 0);
+});
+
 test('rings: only 3 EG II/III skills count before a B or higher EG I skill', () => {
   const r = scoreRoutine('sr', 'int', [
     s('L', 'A', 2), s('Cross', 'C', 2), s('Kip to L', 'B', 3), s('Back lever', 'B', 2),

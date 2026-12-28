@@ -18,7 +18,7 @@ export const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
 // ---- the level's rules at a glance (UCG MAG Rules Breakdown 2026-28; the MAG judges' cheat sheets) ----
 export const LEVEL_NOTE = { dev: 'Close to USAG Level 7', int: 'Close to USAG Level 9', adv: '2027 GymACT rules' };
 const RANKS = 'A/B +0.3 · C +0.4 · D or higher +0.5';
-const STICK = { dev: '+0.1', int: '+0.1', adv: '+0.1 for a B dismount · +0.2 for C or higher' };
+const STICK = { dev: '+0.1', int: '+0.1', adv: '+0.1 for a B or C dismount · +0.2 for D or higher' };
 const VAULT_STICK = { dev: '+0.1, any vault', int: '+0.1 non-flipping · +0.2 flipping', adv: '+0.2 flipping vaults only' };
 
 /** [label, text or [lines]] rows: what the level counts and awards on this apparatus. */
@@ -50,14 +50,14 @@ export function levelRules(level, event) {
       rows.push(['Bonus', '+0.3 once for a C or higher strength skill']);
       if (level === 'adv') rows.push(['Required', 'a swing to handstand (−0.3 if missing)']);
     }
-    if (event === 'hb') rows.push(['Bonus', 'C + C connection +0.1: flight to flight, or in bar to flight and back']);
+    if (event === 'hb') rows.push(['Bonus', ['C + C connection +0.1', 'D + E or higher connection +0.2', 'flight to flight, or in bar to flight and back']]);
   }
   return rows;
 }
 
 /**
  * The stick bonus for a stuck landing: by level and, on the other apparatus, the dismount's value
- * (Advanced: +0.1 for a B, +0.2 for C or higher) or, on vault, whether it flips.
+ * (Advanced: +0.1 for a B or C, +0.2 for D or higher) or, on vault, whether it flips.
  * { value, why } — `why` explains it next to the checkbox.
  */
 export function stickBonus(level, event, { dismount = '', vault = null } = {}) {
@@ -71,7 +71,7 @@ export function stickBonus(level, event, { dismount = '', vault = null } = {}) {
   if (level !== 'adv') return { value: 0.1, why: '+0.1' };
   if (!dismount) return { value: 0, why: STICK.adv };
   const rank = 'ABCDEFGHIJ'.indexOf(dismount) + 1;
-  if (rank >= 3) return { value: 0.2, why: `+0.2, a ${dismount} dismount` };
-  if (rank === 2) return { value: 0.1, why: '+0.1, a B dismount' };
+  if (rank >= 4) return { value: 0.2, why: `+0.2, a ${dismount} dismount` };
+  if (rank >= 2) return { value: 0.1, why: `+0.1, a ${dismount} dismount` };
   return { value: 0, why: `none for ${dismount === 'Sub-A' ? 'a Sub-A' : 'an A'} dismount` };
 }
