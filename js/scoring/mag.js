@@ -186,7 +186,8 @@ export function eventOptions(event, level) {
     }
   }
   if (event === 'hb' && level !== 'masters') {
-    o.push({ id: 'connCC', kind: 'count', connect: true, value: 0.1, max: 5, label: 'C + C connection', help: 'Flight to flight, or in bar to flight / flight to in bar with no intermediate swing: +0.1 each. Mark connected skills with Connect skills (under the routine) to count them.' });
+    o.push({ id: 'connCC', kind: 'count', connect: true, value: 0.1, max: 5, label: 'C + C connection (or higher)', help: 'Flight to flight, or in bar to flight / flight to in bar with no intermediate swing: +0.1 each. Mark connected skills with Connect skills (under the routine) to count them.' });
+    o.push({ id: 'connDE', kind: 'count', connect: true, value: 0.2, max: 5, label: 'D + E connection (or higher)', help: 'As C + C, with one skill D or higher and the other E or higher: +0.2 each. Mark connected skills with Connect skills (under the routine) to count them.' });
   }
   return o;
 }
@@ -239,11 +240,15 @@ export function neutralTotal(event, level, values = {}) {
 // skill): which linked pairs earn each option. Rank: A=1, B=2, ... (Masters letters 0).
 const RANK = (it) => 'ABCDEFGHIJ'.indexOf(String(it.letter || '').toUpperCase()) + 1;
 const B_OR_C = (it) => RANK(it) === 2 || RANK(it) === 3;
+const hbConnects = ([a, b]) => RANK(a) >= 3 && RANK(b) >= 3 && (a.eg === 2 || b.eg === 2) && [2, 3].includes(a.eg) && [2, 3].includes(b.eg);
+const hbHigh = ([a, b]) => Math.min(RANK(a), RANK(b)) >= 4 && Math.max(RANK(a), RANK(b)) >= 5;
 const CONNECT = {
   conn1: ([a, b]) => (RANK(a) >= 4 && B_OR_C(b)) || (B_OR_C(a) && RANK(b) >= 4),
   conn2: ([a, b]) => RANK(a) >= 4 && RANK(b) >= 4,
-  // High bar: flight (EG II) to flight, or in bar (EG III) to flight and back.
-  connCC: ([a, b]) => RANK(a) >= 3 && RANK(b) >= 3 && (a.eg === 2 || b.eg === 2) && [2, 3].includes(a.eg) && [2, 3].includes(b.eg),
+  // High bar: flight (EG II) to flight, or in bar (EG III) to flight and back. D + E or higher, in either order,
+  // earns the higher bonus (Rules Breakdown, 2026-12-27); D + D isn't named there and stays with C + C, as in WG.
+  connCC: (p) => hbConnects(p) && !hbHigh(p),
+  connDE: (p) => hbConnects(p) && hbHigh(p),
 };
 function linkedPairs(items) {
   const live = items.filter((it) => it.status !== 'blank');

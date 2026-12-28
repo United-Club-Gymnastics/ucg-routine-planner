@@ -1,13 +1,13 @@
 {
  "schema_version": "0.3.0",
- "built": "2026-12-10",
+ "built": "2026-12-27",
  "catalogs": {
   "MAG": "a1121cd7915e",
   "WAG": "e4b3a3b025ba"
  },
  "sources": {
-  "nssharpe/gym-skill-extract": "ece434dc308435e50fe501b2c4a1af660de0bf61",
-  "nssharpe/ucg-code-of-points": "d526248efaa907e24fa331c8fbcfe7bdf699cb84"
+  "nssharpe/gym-skill-extract": "3ac066bb68d8c59f28d29cfcf23fa1727ffd0e40",
+  "nssharpe/ucg-code-of-points": "0c7ea7e4fc1b34f11c68f5695b0ef30013f1e83f"
  },
  "files": {
   "catalog/aliases_mag.json": {
@@ -31,7 +31,7 @@
    "schema": "levels.schema.json"
   },
   "rules/UCG-MAG/digest/levels.json": {
-   "sha256": "620f396b6aec1ed069be19a88e6d1656a6358404dfbccece6463320bff919660",
+   "sha256": "80a72971179a1f20b30b86eae1dd975d8af79c385edf5fbc43687410a72c37ad",
    "schema": "digest.schema.json"
   },
   "rules/UCG-MAG/digest/vault.json": {
@@ -135,11 +135,11 @@
    "sha256": "fa90ecc90307b3978e187e772db40e2a5cf0424ff4edd9b507ae9bab67e7c5c9"
   },
   "skills/ucg-mag.json": {
-   "sha256": "679de525aa460506d8ac32bc5869f1d04eb8f3dc726d262ef761ee8da6a97077",
+   "sha256": "cc591b99aaf2236cfe5e60fa4004f58cd7c500092d8a197ed8c75cc8c9cc720b",
    "schema": "skill.schema.json"
   },
   "skills/ucg-masters-mag.json": {
-   "sha256": "7d1fad9ad215021475f5dfb8a06de80d8fd21a19fe78eec24c981bb6c87ed9ad",
+   "sha256": "436ff6fb0ea874f3d5e1627f7d2c7ee9560c6d9eb8287a3fa53065652d77e989",
    "schema": "skill.schema.json"
   },
   "skills/ucg-masters-vaults.json": {
@@ -147,11 +147,11 @@
    "schema": "vaults.schema.json"
   },
   "skills/ucg-masters-wag.json": {
-   "sha256": "d9090b7dddc198e6f452689e30e54038d4dbc7f2f535d0fd562a629f72be9ad6",
+   "sha256": "ac86a3c876dc72769f51db8d6c33e3ed94e9af2c513b261891094307ec2e3ecd",
    "schema": "skill.schema.json"
   },
   "skills/ucg-wag.json": {
-   "sha256": "db8421f1d8ce50278e98615bc6290c8b24bbd8a71c0a5e3ace8c38e58d77c71a",
+   "sha256": "6aa91d78baeb2fb4124a614fef05622645a7b5a67d70553a8401e00256088dac",
    "schema": "skill.schema.json"
   },
   "skills/ucg_wag_skills_simplified.json": {
