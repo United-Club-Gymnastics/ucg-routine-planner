@@ -258,6 +258,28 @@ test('Trampoline: one skill under two names is a repeat (the examples\' "Back Tu
   assert.deepEqual(nf.items.map((it) => it.status), ['counting', 'counting', 'repeat']);
   assert.equal(nf.total, 0.2);
 });
+test('Double mini: one skill under two names is a repeat in the same position only', async () => {
+  const { findSkill } = await import('../js/skill-search.js');
+  const listed = (id, name) => { const l = findSkill(id); return { name: name || l.label, notation: l.notation, dd: l.dd, skillId: id }; };
+  const back = 'TT-dmt-back-somersault-tuck-40o';
+  const [own, list] = [listed(back, 'Back Tuck'), listed(back)];
+  const [tuck, half] = [listed('TT-dmt-tuck-jump-o'), listed('TT-dmt-half-turn-1')];
+  for (const [a, b] of [[own, list], [list, own]]) {
+    // Both dismounts.
+    const d = scorePasses('dmt', 'if', [[tuck, a], [half, b]]);
+    assert.deepEqual([d.total, d.passes[1][1].status, d.passes[1][1].repeatWhy, d.passes[1][1].twoNames], [0.7, 'repeat', 'dmtDismount', true]);
+    // Both mounters; then a mounter and a spotter, which are different positions.
+    const m = scorePasses('dmt', 'if', [[a, tuck], [b, half]]);
+    assert.deepEqual([m.total, m.passes[1][0].status, m.passes[1][0].repeatWhy], [0.7, 'repeat', 'dmtFirst']);
+    assert.equal(scorePasses('dmt', 'if', [[a, tuck], [b, half]], ['mounter', 'spotter']).total, 1.2);
+    // A first skill and a dismount are different positions too (DMT II.E.3).
+    assert.equal(scorePasses('dmt', 'if', [[a, tuck], [half, b]]).total, 1.2);
+  }
+  assert.equal(scorePasses('dmt', 'if', [[tuck, own], [half, own]]).passes[1][1].twoNames, undefined);
+  // A front and a back tuck share the shorthand 40o and are different skills.
+  const front = listed('TT-dmt-front-somersault-tuck-40o', 'Front Tuck');
+  assert.equal(scorePasses('dmt', 'if', [[tuck, front], [half, own]]).total, 1.2);
+});
 test('UCG Infinity beam and floor: the apparatus bonus is met by connected listed skills', async () => {
   const { findSkill } = await import('../js/skill-search.js');
   const L = (id, link = false) => { const skill = findSkill(id); return { name: skill.name, letter: skill.value, skillId: id, skill, link }; };

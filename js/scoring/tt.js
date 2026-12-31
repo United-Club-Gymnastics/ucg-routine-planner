@@ -133,10 +133,14 @@ export function scorePasses(event, level, passes = [[], []], starts = []) {
       const a = ps[0][pos];
       const b = ps[1][pos];
       // (A repeated 0.0 skill, like a doggy drop, loses nothing, so it isn't flagged.)
-      if (a && b && a.status !== 'blank' && b.status !== 'blank' && b.dd > 0 && skillKey(a.name || a.notation) === skillKey(b.name || b.notation)) {
+      if (!a || !b || a.status === 'blank' || b.status === 'blank' || !(b.dd > 0)) continue;
+      // The same name, or the same skill list entry under two names (as on trampoline).
+      const sameName = rowKey(a) === rowKey(b);
+      if (sameName || (a.skillId && a.skillId === b.skillId)) {
         b.status = 'repeat';
         b.repeatOf = pos;
         b.repeatWhy = pos ? 'dmtDismount' : 'dmtFirst';
+        if (!sameName) b.twoNames = true;
         warnings.push(`Pass 2 repeats the ${pos ? 'dismount' : 'first skill'} of pass 1 in the same position, so it gets no difficulty.`);
       }
     }
