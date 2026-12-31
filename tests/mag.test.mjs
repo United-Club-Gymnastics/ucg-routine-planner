@@ -220,10 +220,14 @@ test('one skill list entry under two names counts once, at every level', () => {
   for (const level of ['dev', 'int', 'adv', 'masters']) {
     assert.deepEqual(pb(level, glide, kip), ['counting', 'repeat of 1'], level); // either order
     // A third row typed in by hand matches by name.
-    assert.deepEqual(pb(level, kip, glide, s('Glide kip', 'A', 3)), ['counting', 'repeat of 1', 'repeat of 1'], level);
+    const three = scoreRoutine('pb', level, [kip, glide, s('Glide kip', 'A', 3)], {}, { decade: '30' });
+    assert.deepEqual(statuses(three), ['counting', 'repeat of 1', 'repeat of 1'], level);
+    assert.deepEqual(three.items.map((it) => it.repeatWhy), [undefined, 'listed', 'listed'], level); // never "same box"
     // The other kips are entries of their own.
     assert.deepEqual(pb(level, kip, listed('UCG-PB-drop-kip'), listed('UCG-PB-kip-from-upper-arm-to-support-or-l')), ['counting', 'counting', 'counting'], level);
   }
+  // One L-sit entry under two names is that, not the "same box as" pair.
+  assert.equal(scoreRoutine('pb', 'int', [listed('WG-PB-II-7', 'L'), listed('WG-PB-II-7')]).items[1].repeatWhy, 'listed');
   // Same name: no other reason to give.
   assert.equal(scoreRoutine('pb', 'int', [glide, glide]).items[1].repeatWhy, undefined);
   // Floor too: a front tuck is one skill with or without the list's optional half twist.

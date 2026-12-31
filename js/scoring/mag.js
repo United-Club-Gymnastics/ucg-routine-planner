@@ -313,10 +313,13 @@ export function isRepeat(event, level, a, b) {
   const keys = repeatKeys(event, level, a);
   return repeatKeys(event, level, b).some((k) => keys.includes(k));
 }
-// Why a repeat under another name is one: 'listed' (the same skill list entry) or 'element' ("same box as").
-function otherNameWhy(a, b) {
+// Why a repeat under another name is one: 'element' when only a "same box as" note makes the two one skill,
+// else 'listed' (the same skill list entry, or a name typed in by hand that an entry in between carries).
+function otherNameWhy(event, level, a, b) {
   if (skillKey(a.name) === skillKey(b.name)) return undefined;
-  return a.skillId && currentId(a.skillId) === currentId(b.skillId) ? 'listed' : 'element';
+  if (a.skillId && currentId(a.skillId) === currentId(b.skillId)) return 'listed';
+  const element = (it) => repeatKeys(event, level, it).find((k) => k.startsWith('element:'));
+  return element(a) && element(a) === element(b) ? 'element' : 'listed';
 }
 
 // Element group bonus for one group, from the highest-value counting skill in it (not Masters).
@@ -439,7 +442,7 @@ export function scoreRoutine(event, level, skills = [], options = {}, { decade }
     if (first !== undefined) {
       it.status = 'repeat';
       it.repeatOf = first;
-      const why = otherNameWhy(it, items[first]);
+      const why = otherNameWhy(event, level, it, items[first]);
       if (why) it.repeatWhy = why;
     }
     for (const k of keys) if (!firstSeen.has(k)) firstSeen.set(k, first ?? it.idx);
