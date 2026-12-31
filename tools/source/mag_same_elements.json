@@ -1,5 +1,9 @@
 {
   "about": "UCG MAG skills whose box in the Code says it is the \"same box as\" another skill: one element, so a routine gets credit for it once (WG MAG 2025 Art. 7.1.4, 7.5.2-7.5.4). Only pairs the UCG MAG or UCG Masters MAG Code states outright; never add one because two skills look alike or share a WG box (at Developmental and Intermediate, floor twisting skills that share a box count separately: Rules Breakdown). Planner-owned: the note names the other skill in words, so its WG id is our reading. `ids` are the element's listed skills; `names` are what a coach may type for them without picking from the list (compared without case, spaces or punctuation; the listed names are added by the build). Built into js/data/wg-mag-rules.js by tools/build_data.py, which stops if a \"same box as\" note has no entry here.",
+  "combined_twist_boxes": {
+    "about": "Floor WG boxes that hold two twisting skills with different amounts of twist. At the levels where the Rules Breakdown counts those as separate skills (Developmental and Intermediate: combined_twist_box_skills_separate in the bundle's rules/UCG-MAG/digest/levels.json), two rows from one of these boxes under different names each earn credit; everywhere else a skill list entry counts once. The Breakdown gives front 1/1 and front 3/2 as its example and lists no boxes, so this list is our reading. Not here: boxes with an optional half twist (WG II.13, II.14, II.16, II.17), one skill with or without the half.",
+    "ids": ["WG-FX-III-5", "WG-FX-IV-2", "WG-FX-IV-3", "WG-FX-IV-9"]
+  },
   "elements": {
     "pb": [
       {
