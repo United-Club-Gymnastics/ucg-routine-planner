@@ -58,30 +58,40 @@ function items(list) {
     idx,
     name: String(s?.name || '').trim(),
     notation: s?.notation || '',
+    skillId: s?.skillId || '',
     dd: s?.dd === '' || s?.dd == null ? 0 : Number(s.dd) || 0,
     status: isFilled(s) ? 'counting' : 'blank',
   }));
 }
 
+// What a row is called: its name, or its shorthand when it has no name.
+const rowKey = (s) => skillKey(s.name) || skillKey(s.notation);
+// Two trampoline rows sharing one of these are the same skill: the name, or the skill list entry
+// (the example routines' "Back Tuck" is the list's "Back somersault tuck"). Never the shorthand
+// of a named row: a front and a back tuck are both 40o.
+const repeatKeys = (s) => [rowKey(s) && `name:${rowKey(s)}`, s.skillId && `id:${s.skillId}`].filter(Boolean);
+
 /** Individual or synchro trampoline: 10 skills. */
 export function scoreTramp(level, skills = []) {
   const it = items(skills);
   const warnings = [];
-  const seen = new Map();
-  const zeroRepeats = new Map();
+  const seen = new Map(); // key -> the first row of that skill
+  const repeatedOnce = new Set(); // first rows of the skills New Flyers have repeated already
   for (const s of it) {
     if (s.status === 'blank') continue;
-    const key = skillKey(s.name) || skillKey(s.notation);
-    if (!key) continue;
-    if (seen.has(key)) {
-      // New Flyers (CoP 2.2.1.4): a 0.0 skill or a position jump may be repeated once.
-      const ok = level === 'nf' && (s.dd === 0 || isPositionJump(s)) && !zeroRepeats.get(key);
-      if (ok) zeroRepeats.set(key, true);
-      else {
-        s.status = 'repeat';
-        s.repeatOf = seen.get(key);
-      }
-    } else seen.set(key, s.idx);
+    const keys = repeatKeys(s);
+    const matches = keys.filter((k) => seen.has(k)).map((k) => seen.get(k));
+    const first = matches.length ? Math.min(...matches) : s.idx;
+    // A repeat's own keys count too: a third row may share its name only with the second.
+    for (const k of keys) if (!seen.has(k)) seen.set(k, first);
+    if (!matches.length) continue;
+    // New Flyers (CoP 2.2.1.4): a 0.0 skill or a position jump may be repeated once.
+    if (level === 'nf' && (s.dd === 0 || isPositionJump(s)) && !repeatedOnce.has(first)) repeatedOnce.add(first);
+    else {
+      s.status = 'repeat';
+      s.repeatOf = first;
+      if (rowKey(s) !== rowKey(it[first])) s.repeatWhy = 'listed';
+    }
   }
   const counting = it.filter((s) => s.status === 'counting');
   const total = round1(counting.reduce((t, s) => t + s.dd, 0));
