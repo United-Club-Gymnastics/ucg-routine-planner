@@ -229,6 +229,35 @@ test('Trampoline: a ¾ somersault is not a repeat of the full somersault', () =>
   const r = scoreTramp('if', [t('Front somersault tuck', 0.5, '40o'), t('¾ front somersault tuck', 0.3, '30o'), t('Front somersault tuck', 0.5, '40o')]);
   assert.deepEqual(r.items.map((it) => it.status), ['counting', 'counting', 'repeat']);
 });
+test('Trampoline: one skill under two names is a repeat (the examples\' "Back Tuck" is the list\'s "Back somersault tuck")', async () => {
+  const { findSkill } = await import('../js/skill-search.js');
+  const listed = (id, name) => { const l = findSkill(id); return { name: name || l.label, notation: l.notation, dd: l.dd, skillId: id }; };
+  const back = 'TT-tr-back-somersault-tuck-40o';
+  const [own, list] = [listed(back, 'Back Tuck'), listed(back)];
+  assert.notEqual(own.name, list.name);
+  for (const level of ['nf', 'if', 'hf']) {
+    for (const pair of [[own, list], [list, own]]) {
+      const r = scoreTramp(level, [pair[0], t('Seat Drop', 0.1), pair[1]]);
+      assert.equal(r.total, 0.6, level);
+      assert.deepEqual([r.items[2].status, r.items[2].repeatOf, r.items[2].repeatWhy], ['repeat', 0, 'listed']);
+      assert.ok(r.warnings.some((w) => w.includes('2.0 penalty')));
+    }
+  }
+  // The same name twice needs no "two names" reason.
+  assert.equal(scoreTramp('if', [own, own]).items[1].repeatWhy, undefined);
+  // Typed in (no list entry): matched by name, also to a row that is a repeat itself.
+  const third = scoreTramp('if', [own, list, t(list.name, 0.5)]);
+  assert.deepEqual(third.items.map((it) => it.status), ['counting', 'repeat', 'repeat']);
+  assert.deepEqual([third.items[2].repeatOf, third.items[2].repeatWhy, third.total], [0, 'listed', 0.5]);
+  // A front and a back tuck share the shorthand 40o and are different skills.
+  const front = scoreTramp('if', [listed('TT-tr-front-somersault-tuck-40o', 'Front Tuck'), own]);
+  assert.deepEqual(front.items.map((it) => it.status), ['counting', 'counting']);
+  // New Flyers: a position jump may be repeated once in all, not once per name.
+  const jump = 'TT-tr-tuck-jump-o';
+  const nf = scoreTramp('nf', [listed(jump), listed(jump, 'Jump tucked'), listed(jump)]);
+  assert.deepEqual(nf.items.map((it) => it.status), ['counting', 'counting', 'repeat']);
+  assert.equal(nf.total, 0.2);
+});
 test('UCG Infinity beam and floor: the apparatus bonus is met by connected listed skills', async () => {
   const { findSkill } = await import('../js/skill-search.js');
   const L = (id, link = false) => { const skill = findSkill(id); return { name: skill.name, letter: skill.value, skillId: id, skill, link }; };
