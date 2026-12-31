@@ -276,6 +276,25 @@ const FRACTIONS = { '½': '1/2', '¼': '1/4', '¾': '3/4' };
 export const skillKey = (name) =>
   String(name || '').toLowerCase().replace(/[½¼¾]/g, (c) => FRACTIONS[c]).replace(/[^a-z0-9]/g, '');
 
+// Skills the UCG Code prints as the "same box as" another (p-bars: straddle L and L-sit) are one element.
+// Only those pairs, never every skill sharing a WG box: at Developmental and Intermediate, floor twisting
+// skills in one box count separately (Rules Breakdown).
+const SAME_ELEMENT = Object.fromEntries(
+  Object.entries(WG.sameElement).map(([event, list]) => [event, list.map((e) => ({ id: e.ids[0], ids: e.ids, names: e.names.map(skillKey) }))])
+);
+// What a skill repeats by: its name, and the "same box as" element it belongs to. A listed skill belongs by
+// its id; one typed in by hand, by its name.
+function repeatKeys(event, { name, skillId }) {
+  const key = skillKey(name);
+  const same = SAME_ELEMENT[event]?.find((e) => (skillId ? e.ids.includes(skillId) : e.names.includes(key)));
+  return [...(key ? [`name:${key}`] : []), ...(same ? [`element:${same.id}`] : [])];
+}
+/** Are two skills ({ name, skillId }) on an event the same element, so that one repeats the other? */
+export function isRepeat(event, a, b) {
+  const keys = repeatKeys(event, a);
+  return repeatKeys(event, b).some((k) => keys.includes(k));
+}
+
 // Element group bonus for one group, from the highest-value counting skill in it (not Masters).
 function groupBonus(level, event, eg, value) {
   if (level === 'dev') return 0.5;
@@ -354,7 +373,8 @@ function mastersCounting(event, candidates, dismount, decade) {
  * Score one routine (floor, pommel, rings, p-bars or high bar).
  * skills: the whole routine in order, [{ name, letter, eg }] (blank rows allowed).
  *   - Each skill counts once: a later skill with the same name (ignoring case,
- *     spaces and punctuation) is a repeat and doesn't count.
+ *     spaces and punctuation), or one the UCG Code prints as the "same box as" an
+ *     earlier skill (L-sit and straddle L on p-bars), is a repeat and doesn't count.
  *   - Rings (WG rule): only the first 3 EG II/III skills count until a B or
  *     higher EG I skill is performed (reason 'sr').
  *   - The level's highest-value skills count (6 Developmental, 8 otherwise),
@@ -363,7 +383,8 @@ function mastersCounting(event, candidates, dismount, decade) {
  *
  * Returns:
  *   items   one entry per input row with status 'blank' | 'counting' |
- *           'noncounting' | 'repeat' (repeatOf) and, for non-counting skills,
+ *           'noncounting' | 'repeat' (repeatOf; repeatWhy 'element' when it is the
+ *           same element under another name) and, for non-counting skills,
  *           reason 'top' | 'eg' (over the 4-per-group limit) | 'sr'
  *   rows    counting skills in routine order
  *   and totals.
@@ -386,11 +407,14 @@ export function scoreRoutine(event, level, skills = [], options = {}, { decade }
   const firstSeen = new Map();
   for (const it of items) {
     if (it.status) continue;
-    const key = skillKey(it.name);
-    if (key && firstSeen.has(key)) {
+    const keys = repeatKeys(event, it);
+    const first = keys.map((k) => firstSeen.get(k)).find((idx) => idx !== undefined);
+    if (first !== undefined) {
       it.status = 'repeat';
-      it.repeatOf = firstSeen.get(key);
-    } else if (key) firstSeen.set(key, it.idx);
+      it.repeatOf = first;
+      if (skillKey(it.name) !== skillKey(items[first].name)) it.repeatWhy = 'element';
+    }
+    for (const k of keys) if (!firstSeen.has(k)) firstSeen.set(k, first ?? it.idx);
   }
 
   // WG MAG 12.2.2.3. The UCG Masters Rules Policy (III.B.3.d.2) waives it at Masters.

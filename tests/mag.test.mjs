@@ -1,12 +1,14 @@
 // Run with: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { loadDiscipline, findSkill } from '../js/skill-search.js';
 
 // Skill lists load per discipline (as the app does before showing an athlete).
 await Promise.all(['wag', 'mag', 'tt'].map(loadDiscipline));
 import { scoreRoutine, scoreVault, scoreAthlete } from '../js/scoring/mag.js';
 import { VAULTS } from '../js/data/mag-vaults.js';
+import { RULES as WG_RULES } from '../js/data/wg-mag-rules.js';
 
 const s = (name, letter, eg) => ({ name, letter, eg });
 
@@ -127,6 +129,86 @@ test('repeats do not count', () => {
   const r = scoreRoutine('hb', 'int', [s('Back giant', 'A', 1), s('back-giant', 'A', 1)]);
   assert.equal(r.items[1].status, 'repeat');
   assert.equal(r.difficulty, 0.1);
+});
+
+// A listed skill the way the picker stores it (its own value and group at every level but Masters).
+const listed = (id, name = '') => {
+  const x = findSkill(id);
+  return { name: name || x.label, letter: x.value, eg: x.eg || '', skillId: id };
+};
+const statuses = (r) => r.items.map((it) => (it.status === 'repeat' ? `repeat of ${it.repeatOf + 1}` : it.status));
+
+// UCG MAG CoP PB 18: "Straddle L (2 s.) (same box as L-sit)". One box is one element, credited once.
+test('P-bars: an L-sit and a straddle L are one element, so only the first counts', () => {
+  // The Developmental example routine with a straddle L in place of the kip: 11.4 before this rule, 10.8 with it.
+  const routine = (fifth) => [
+    listed('WG-PB-II-7'), listed('UCG-PB-press-to-shoulderstand-2-s'), listed('UCG-PB-forward-roll-to-upper-arm-from-shoulderstand-l-or-support-sw'),
+    listed('WG-PB-I-1'), fifth, listed('UCG-PB-flank-dismount-from-at-least-45-above-horizontal'),
+  ];
+  const both = routine(listed('UCG-PB-straddle-l-2-s'));
+  const different = routine(listed('WG-PB-II-1')); // a swing to handstand: A, EG II too
+  const dev = scoreRoutine('pb', 'dev', both);
+  assert.deepEqual(statuses(dev), ['counting', 'counting', 'counting', 'counting', 'repeat of 1', 'counting']);
+  assert.equal(dev.items[4].repeatWhy, 'element');
+  assert.equal(dev.startValue, 10.8);
+  assert.equal(scoreRoutine('pb', 'dev', different).startValue, 11.4);
+  // One A (0.1) and one missing skill: 0.6 at Developmental, 1.1 at Intermediate and Advanced.
+  for (const [level, loss] of [['dev', 0.6], ['int', 1.1], ['adv', 1.1]]) {
+    const lost = scoreRoutine('pb', level, different).startValue - scoreRoutine('pb', level, both).startValue;
+    assert.equal(Math.round(lost * 10) / 10, loss, level);
+  }
+});
+
+const SAME_BOX = [
+  // [WG skill, UCG skill, UCG Masters skill]
+  ['WG-PB-II-7', 'UCG-PB-straddle-l-2-s', 'UCGM-mag-PB-straddle-l-2-s'],
+  ['WG-PB-I-61', 'UCG-PB-back-uprise-straddle-cut-to-upper-arm', 'UCGM-mag-PB-back-uprise-straddle-cut-to-upper-arm'], // PB 13
+];
+test('P-bars "same box as" pairs: the later one is the repeat, in either order, at every level', () => {
+  for (const [wg, ucg, masters] of SAME_BOX) {
+    for (const level of ['dev', 'int', 'adv', 'masters']) {
+      const other = level === 'masters' ? masters : ucg;
+      for (const pair of [[wg, other], [other, wg]]) {
+        const r = scoreRoutine('pb', level, [listed('WG-PB-II-1'), ...pair.map((id) => listed(id))], {}, { decade: '30' });
+        assert.deepEqual(statuses(r).slice(1), ['counting', 'repeat of 2'], `${level}: ${pair.join(' + ')}`);
+      }
+    }
+  }
+});
+
+test('P-bars "same box as" pairs: skills typed in by name, and listed skills under another name', () => {
+  const pb = (...rows) => statuses(scoreRoutine('pb', 'int', rows));
+  assert.deepEqual(pb(s('L-sit', 'A', 2), s('Straddle L', 'A', 2)), ['counting', 'repeat of 1']);
+  assert.deepEqual(pb(s('straddle L-sit (2 s.)', 'A', 2), s('L', 'A', 2)), ['counting', 'repeat of 1']);
+  assert.deepEqual(pb(s('Straddle L', 'A', 2), listed('WG-PB-II-7')), ['counting', 'repeat of 1']);
+  assert.deepEqual(pb(listed('WG-PB-II-7', 'L'), s('Straddle L (2 s.)', 'A', 2)), ['counting', 'repeat of 1']); // "L": the example routines' name
+  assert.deepEqual(pb(s('Back uprise straddle cut to bent arm support', 'A', 1), s('Back uprise, straddle cut to upper arm', 'A', 1)), ['counting', 'repeat of 1']);
+  // Three in a row all go back to the first.
+  assert.deepEqual(pb(listed('WG-PB-II-7'), listed('UCG-PB-straddle-l-2-s'), s('Straddle L (2 s.)', 'A', 2)), ['counting', 'repeat of 1', 'repeat of 1']);
+  // The reason only shows when the names differ.
+  const r = scoreRoutine('pb', 'int', [s('L-sit', 'A', 2), s('l sit', 'A', 2), s('Straddle L', 'A', 2)]);
+  assert.deepEqual(r.items.map((it) => it.repeatWhy), [undefined, undefined, 'element']);
+});
+
+test('"same box as" covers only what the Code says: neighbors, other apparatus and shared boxes still count apart', () => {
+  const counts = (event, level, rows) => assert.deepEqual(statuses(scoreRoutine(event, level, rows)), rows.map(() => 'counting'), `${event} ${level}: ${rows.map((x) => x.name).join(' + ')}`);
+  // Boxes that end in, pass through or resemble them are elements of their own.
+  counts('pb', 'int', ['WG-PB-II-7', 'WG-PB-II-19', 'WG-PB-III-86', 'UCG-PB-v-sit-2-s', 'UCG-PB-kip-from-upper-arm-to-support-or-l'].map((id) => listed(id)));
+  counts('pb', 'int', ['UCG-PB-back-uprise-straddle-cut-to-upper-arm', 'WG-PB-I-62', 'WG-PB-I-44', 'WG-PB-II-13'].map((id) => listed(id)));
+  // A listed skill goes by what it is, not by a name typed over it.
+  counts('pb', 'int', [listed('WG-PB-II-7'), listed('WG-PB-II-19', 'Straddle L')]);
+  // The notes are on parallel bars skills only.
+  counts('fx', 'int', [s('L-sit', 'A', 1), s('Straddle L', 'A', 1)]);
+  // Rules Breakdown: at Developmental and Intermediate, floor twisting skills sharing a box each count (WG IV.2).
+  for (const level of ['dev', 'int']) counts('fx', level, [listed('WG-FX-IV-2', 'Front tuck 1/1'), listed('WG-FX-IV-2', 'Front tuck 3/2')]);
+});
+
+test('every "same box as" note in the UCG MAG and Masters MAG Codes has its pair', () => {
+  const noted = ['ucg-mag', 'ucg-masters-mag'].flatMap((f) => JSON.parse(readFileSync(new URL(`../tools/source/bundle/skills/${f}.json`, import.meta.url), 'utf8')).records)
+    .filter((r) => !r.removed && /same (box|element|skill) as/i.test(r.note || '')).map((r) => r.id);
+  assert.deepEqual(noted.sort(), SAME_BOX.flatMap(([, ucg, masters]) => [ucg, masters]).sort());
+  assert.deepEqual(WG_RULES.sameElement.pb.map((g) => g.ids), SAME_BOX);
+  assert.deepEqual(Object.keys(WG_RULES.sameElement), ['pb']);
 });
 
 test('bonuses: rings strength +0.3, floor and high bar connections; no stick bonus', () => {

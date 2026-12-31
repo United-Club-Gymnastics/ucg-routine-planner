@@ -1,0 +1,17 @@
+{
+  "about": "UCG MAG skills whose box in the Code says it is the \"same box as\" another skill: one element, so a routine gets credit for it once (WG MAG 2025 Art. 7.1.4, 7.5.2-7.5.4). Only pairs the UCG MAG or UCG Masters MAG Code states outright; never add one because two skills look alike or share a WG box (at Developmental and Intermediate, floor twisting skills that share a box count separately: Rules Breakdown). Planner-owned: the note names the other skill in words, so its WG id is our reading. `ids` are the element's listed skills; `names` are what a coach may type for them without picking from the list (compared without case, spaces or punctuation; the listed names are added by the build). Built into js/data/wg-mag-rules.js by tools/build_data.py, which stops if a \"same box as\" note has no entry here.",
+  "elements": {
+    "pb": [
+      {
+        "ids": ["WG-PB-II-7", "UCG-PB-straddle-l-2-s", "UCGM-mag-PB-straddle-l-2-s"],
+        "names": ["L", "L (2 s.)", "L hold", "L-sit", "L-sit (2 s.)", "Straddle L", "Straddle L hold", "Straddle L-sit", "Straddle L-sit (2 s.)", "Straddle L-sit hold", "Straddled L", "Straddled L (2 s.)", "Straddled L-sit", "Straddled L-sit (2 s.)"],
+        "cite": "UCG MAG CoP PB 18 and Masters MAG CoP PB 28, \"same box as L-sit\"; WG II.7 is the L-sit (the Code's text: any L-sit)"
+      },
+      {
+        "ids": ["WG-PB-I-61", "UCG-PB-back-uprise-straddle-cut-to-upper-arm", "UCGM-mag-PB-back-uprise-straddle-cut-to-upper-arm"],
+        "names": ["Back uprise straddle cut to bent arm support", "Back uprise straddle cut to bent arm", "Straddle cut to bent arm support", "Back uprise straddle cut to upper arms", "Back uprise straddle cut to upper arm hang"],
+        "cite": "UCG MAG CoP PB 13 and Masters MAG CoP PB 27, \"same box as straddle cut to bent arm support\"; WG I.61 is the back uprise with a straddle cut to bent arm support (A, EG I). Not I.62, the straight arm version (B)"
+      }
+    ]
+  }
+}
