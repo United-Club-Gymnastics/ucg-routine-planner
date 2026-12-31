@@ -203,6 +203,60 @@ test('"same box as" covers only what the Code says: neighbors, other apparatus a
   for (const level of ['dev', 'int']) counts('fx', level, [listed('WG-FX-IV-2', 'Front tuck 1/1'), listed('WG-FX-IV-2', 'Front tuck 3/2')]);
 });
 
+// The example routines name some skills their own way: "Kip" is the list's "Glide kip" (WG III.73).
+test('one skill list entry under two names counts once, at every level', () => {
+  const kip = listed('WG-PB-III-73', 'Kip');
+  const glide = listed('WG-PB-III-73');
+  assert.equal(glide.name, 'Glide kip');
+  const routine = (second) => [listed('WG-PB-II-7'), kip, listed('WG-PB-I-1'), listed('WG-PB-II-1'), second, listed('WG-PB-IV-19')];
+  // Before this rule both kips counted: 12.1, 12.0 and 11.8.
+  for (const [level, sv] of [['dev', 11.5], ['int', 10.9], ['adv', 10.7]]) {
+    const r = scoreRoutine('pb', level, routine(glide));
+    assert.deepEqual(statuses(r), ['counting', 'counting', 'counting', 'counting', 'repeat of 2', 'counting'], level);
+    assert.equal(r.items[4].repeatWhy, 'listed');
+    assert.equal(r.startValue, sv, level);
+  }
+  const pb = (level, ...rows) => statuses(scoreRoutine('pb', level, rows, {}, { decade: '30' }));
+  for (const level of ['dev', 'int', 'adv', 'masters']) {
+    assert.deepEqual(pb(level, glide, kip), ['counting', 'repeat of 1'], level); // either order
+    // A third row typed in by hand matches by name.
+    const three = scoreRoutine('pb', level, [kip, glide, s('Glide kip', 'A', 3)], {}, { decade: '30' });
+    assert.deepEqual(statuses(three), ['counting', 'repeat of 1', 'repeat of 1'], level);
+    assert.deepEqual(three.items.map((it) => it.repeatWhy), [undefined, 'listed', 'listed'], level); // never "same box"
+    // The other kips are entries of their own.
+    assert.deepEqual(pb(level, kip, listed('UCG-PB-drop-kip'), listed('UCG-PB-kip-from-upper-arm-to-support-or-l')), ['counting', 'counting', 'counting'], level);
+  }
+  // One L-sit entry under two names is that, not the "same box as" pair.
+  assert.equal(scoreRoutine('pb', 'int', [listed('WG-PB-II-7', 'L'), listed('WG-PB-II-7')]).items[1].repeatWhy, 'listed');
+  // Same name: no other reason to give.
+  assert.equal(scoreRoutine('pb', 'int', [glide, glide]).items[1].repeatWhy, undefined);
+  // Floor too: a front tuck is one skill with or without the list's optional half twist.
+  assert.deepEqual(statuses(scoreRoutine('fx', 'int', [listed('WG-FX-II-13', 'Front Tuck'), listed('WG-FX-II-13')])), ['counting', 'repeat of 1']);
+});
+
+test('a skill saved with a retired id is the skill it was merged into', () => {
+  const old = 'UCG-PB-backward-roll-to-l-with-straight-body';
+  const now = listed('UCG-PB-bwd-roll-from-upper-arm-to-support');
+  const r = scoreRoutine('pb', 'int', [{ ...now, name: 'Backward roll to L with straight body', skillId: old }, now]);
+  assert.deepEqual(statuses(r), ['counting', 'repeat of 1']);
+  assert.equal(r.items[1].repeatWhy, 'listed');
+});
+
+// Rules Breakdown, "Credit for Combined Box Twisting Skills".
+test('floor boxes that combine twisting skills: separate at Developmental and Intermediate, one skill above', () => {
+  const levels = JSON.parse(readFileSync(new URL('../tools/source/bundle/rules/UCG-MAG/digest/levels.json', import.meta.url), 'utf8'));
+  const separate = levels.FX.combined_twist_box_skills_separate;
+  assert.deepEqual(WG_RULES.combinedTwists.ucg_levels, ['dev', 'int', 'adv'].filter((lv) => separate[lv]));
+  assert.deepEqual(WG_RULES.combinedTwists.ids, ['WG-FX-III-5', 'WG-FX-IV-2', 'WG-FX-IV-3', 'WG-FX-IV-9']);
+  for (const id of WG_RULES.combinedTwists.ids) {
+    const rows = [listed(id, 'Fewer twists'), listed(id, 'More twists')];
+    for (const level of ['dev', 'int']) assert.deepEqual(statuses(scoreRoutine('fx', level, rows)), ['counting', 'counting'], `${level} ${id}`);
+    for (const level of ['adv', 'masters']) assert.deepEqual(statuses(scoreRoutine('fx', level, rows, {}, { decade: '30' })), ['counting', 'repeat of 1'], `${level} ${id}`);
+  }
+  // Any other twisting entry is one skill.
+  assert.deepEqual(statuses(scoreRoutine('fx', 'int', [listed('WG-FX-IV-8', 'Back full'), listed('WG-FX-IV-8')])), ['counting', 'repeat of 1']);
+});
+
 test('every "same box as" note in the UCG MAG and Masters MAG Codes has its pair', () => {
   const noted = ['ucg-mag', 'ucg-masters-mag'].flatMap((f) => JSON.parse(readFileSync(new URL(`../tools/source/bundle/skills/${f}.json`, import.meta.url), 'utf8')).records)
     .filter((r) => !r.removed && /same (box|element|skill) as/i.test(r.note || '')).map((r) => r.id);

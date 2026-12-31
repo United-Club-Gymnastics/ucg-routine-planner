@@ -4,6 +4,7 @@
 import { VAULTS } from '../data/mag-vaults.js';
 import { VAULTS as MASTERS_VAULTS } from '../data/masters-vaults.js';
 import { RULES as WG } from '../data/wg-mag-rules.js';
+import { REDIRECTS } from '../data/mag-redirects.js';
 import { DISMOUNT_EG_MAX, MASTERS_LETTERS, bestCount, countingTotal, magEgBonus, mastersValue, meetsRequirement, vaultAgeBonus } from './masters.js';
 
 // WG MAG rules from the bundle's rules digest (data/wg-mag-rules.js), current to the newsletters.
@@ -282,17 +283,43 @@ export const skillKey = (name) =>
 const SAME_ELEMENT = Object.fromEntries(
   Object.entries(WG.sameElement).map(([event, list]) => [event, list.map((e) => ({ id: e.ids[0], ids: e.ids, names: e.names.map(skillKey) }))])
 );
-// What a skill repeats by: its name, and the "same box as" element it belongs to. A listed skill belongs by
-// its id; one typed in by hand, by its name.
-function repeatKeys(event, { name, skillId }) {
-  const key = skillKey(name);
-  const same = SAME_ELEMENT[event]?.find((e) => (skillId ? e.ids.includes(skillId) : e.names.includes(key)));
-  return [...(key ? [`name:${key}`] : []), ...(same ? [`element:${same.id}`] : [])];
+// A skill's current list entry: a routine saved with a retired id holds the skill it was merged into.
+function currentId(id) {
+  const seen = new Set();
+  while (id && Object.hasOwn(REDIRECTS, id) && !seen.has(id)) {
+    seen.add(id);
+    id = REDIRECTS[id];
+  }
+  return id || '';
 }
-/** Are two skills ({ name, skillId }) on an event the same element, so that one repeats the other? */
-export function isRepeat(event, a, b) {
-  const keys = repeatKeys(event, a);
-  return repeatKeys(event, b).some((k) => keys.includes(k));
+// Floor boxes that hold two different twisting skills (front full and front 1½): at Developmental and
+// Intermediate each earns credit (Rules Breakdown), so there one list entry can be two skills.
+const isCombinedTwist = (level, id) => WG.combinedTwists.ucg_levels.includes(level) && WG.combinedTwists.ids.includes(id);
+// What a skill repeats by: its name; its skill list entry, whatever name the row carries (the example
+// routines' "Kip" is the list's "Glide kip"); and the "same box as" element it belongs to. A listed skill
+// belongs to that by its id; one typed in by hand, by its name.
+function repeatKeys(event, level, { name, skillId }) {
+  const key = skillKey(name);
+  const id = currentId(skillId);
+  const same = SAME_ELEMENT[event]?.find((e) => (id ? e.ids.includes(id) : e.names.includes(key)));
+  return [
+    ...(key ? [`name:${key}`] : []),
+    ...(id && !isCombinedTwist(level, id) ? [`id:${id}`] : []),
+    ...(same ? [`element:${same.id}`] : []),
+  ];
+}
+/** Are two skills ({ name, skillId }) the same element on an event at a level, so that one repeats the other? */
+export function isRepeat(event, level, a, b) {
+  const keys = repeatKeys(event, level, a);
+  return repeatKeys(event, level, b).some((k) => keys.includes(k));
+}
+// Why a repeat under another name is one: 'element' when only a "same box as" note makes the two one skill,
+// else 'listed' (the same skill list entry, or a name typed in by hand that an entry in between carries).
+function otherNameWhy(event, level, a, b) {
+  if (skillKey(a.name) === skillKey(b.name)) return undefined;
+  if (a.skillId && currentId(a.skillId) === currentId(b.skillId)) return 'listed';
+  const element = (it) => repeatKeys(event, level, it).find((k) => k.startsWith('element:'));
+  return element(a) && element(a) === element(b) ? 'element' : 'listed';
 }
 
 // Element group bonus for one group, from the highest-value counting skill in it (not Masters).
@@ -373,8 +400,10 @@ function mastersCounting(event, candidates, dismount, decade) {
  * Score one routine (floor, pommel, rings, p-bars or high bar).
  * skills: the whole routine in order, [{ name, letter, eg }] (blank rows allowed).
  *   - Each skill counts once: a later skill with the same name (ignoring case,
- *     spaces and punctuation), or one the UCG Code prints as the "same box as" an
- *     earlier skill (L-sit and straddle L on p-bars), is a repeat and doesn't count.
+ *     spaces and punctuation), the same skill list entry (skillId; except the floor
+ *     boxes that combine twisting skills, at Developmental and Intermediate), or one
+ *     the UCG Code prints as the "same box as" an earlier skill (L-sit and straddle L
+ *     on p-bars), is a repeat and doesn't count.
  *   - Rings (WG rule): only the first 3 EG II/III skills count until a B or
  *     higher EG I skill is performed (reason 'sr').
  *   - The level's highest-value skills count (6 Developmental, 8 otherwise),
@@ -383,8 +412,9 @@ function mastersCounting(event, candidates, dismount, decade) {
  *
  * Returns:
  *   items   one entry per input row with status 'blank' | 'counting' |
- *           'noncounting' | 'repeat' (repeatOf; repeatWhy 'element' when it is the
- *           same element under another name) and, for non-counting skills,
+ *           'noncounting' | 'repeat' (repeatOf; repeatWhy when the names differ:
+ *           'listed', the same skill list entry, or 'element', the UCG Code's
+ *           "same box as") and, for non-counting skills,
  *           reason 'top' | 'eg' (over the 4-per-group limit) | 'sr'
  *   rows    counting skills in routine order
  *   and totals.
@@ -407,12 +437,13 @@ export function scoreRoutine(event, level, skills = [], options = {}, { decade }
   const firstSeen = new Map();
   for (const it of items) {
     if (it.status) continue;
-    const keys = repeatKeys(event, it);
+    const keys = repeatKeys(event, level, it);
     const first = keys.map((k) => firstSeen.get(k)).find((idx) => idx !== undefined);
     if (first !== undefined) {
       it.status = 'repeat';
       it.repeatOf = first;
-      if (skillKey(it.name) !== skillKey(items[first].name)) it.repeatWhy = 'element';
+      const why = otherNameWhy(event, level, it, items[first]);
+      if (why) it.repeatWhy = why;
     }
     for (const k of keys) if (!firstSeen.has(k)) firstSeen.set(k, first ?? it.idx);
   }

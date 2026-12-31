@@ -23,13 +23,13 @@ export const requirements = (event, level) => eventOptions(event, level).filter(
 
 /**
  * The routine's skills as the planner holds them: each listed skill by its name in the skill list, so
- * a repetition is the same name or the same element (scoreRoutine's repeat check); a skill the judges
+ * a repetition is what scoreRoutine calls one (same name, list entry or element); a skill the judges
  * didn't recognize for another reason is `notRecognised` (counts for nothing).
  */
 export function skillRows(r) {
   const rows = r.rows.map((s) => ({ name: s.label || s.name, letter: s.letter, eg: s.eg || '', skillId: s.skillId || '' }));
   return rows.map((row, i) => {
-    const repeat = rows.slice(0, i).some((x) => isRepeat(r.event, x, row));
+    const repeat = rows.slice(0, i).some((x) => isRepeat(r.event, r.level, x, row));
     return { ...row, ...(r.rows[i].nr && !repeat ? { notRecognised: true } : {}) };
   });
 }
