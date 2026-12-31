@@ -1,7 +1,7 @@
 // Judge practice for UCG MAG: the answer key for a calibration routine, scored by the planner's own
 // MAG rules (js/scoring/mag.js), and how a judge's entry compares with it. No DOM: tested in
 // tests/calibration-mag.test.mjs.
-import { LEVELS, ROMAN, eventOptions, letterValue, neutralTotal, round1, scoreRoutine, scoreVault } from '../../js/scoring/mag.js';
+import { LEVELS, ROMAN, eventOptions, isRepeat, letterValue, neutralTotal, round1, scoreRoutine, scoreVault } from '../../js/scoring/mag.js';
 
 export { ROMAN };
 // The values a judge picks from (Sub-A: a recognized skill worth 0.0, no element group).
@@ -23,14 +23,14 @@ export const requirements = (event, level) => eventOptions(event, level).filter(
 
 /**
  * The routine's skills as the planner holds them: each listed skill by its name in the skill list, so
- * a repetition is the same name (scoreRoutine's repeat check); a skill the judges didn't recognize
- * for another reason is `notRecognised` (counts for nothing).
+ * a repetition is the same name or the same element (scoreRoutine's repeat check); a skill the judges
+ * didn't recognize for another reason is `notRecognised` (counts for nothing).
  */
 export function skillRows(r) {
-  return r.rows.map((s, i) => {
-    const name = s.label || s.name;
-    const repeat = r.rows.slice(0, i).some((x) => (x.label || x.name) === name);
-    return { name, letter: s.letter, eg: s.eg || '', skillId: s.skillId || '', ...(s.nr && !repeat ? { notRecognised: true } : {}) };
+  const rows = r.rows.map((s) => ({ name: s.label || s.name, letter: s.letter, eg: s.eg || '', skillId: s.skillId || '' }));
+  return rows.map((row, i) => {
+    const repeat = rows.slice(0, i).some((x) => isRepeat(r.event, x, row));
+    return { ...row, ...(r.rows[i].nr && !repeat ? { notRecognised: true } : {}) };
   });
 }
 
